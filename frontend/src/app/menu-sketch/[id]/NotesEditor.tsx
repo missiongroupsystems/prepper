@@ -91,7 +91,7 @@ export function NotesEditor({ initialContent, onChange, onSave }: NotesEditorPro
 
   return (
     <>
-      <div className="rounded-lg border border-border bg-card overflow-hidden">
+      <div className="rounded-card border border-border bg-card overflow-hidden">
         {/* Toolbar */}
         <div className="flex items-center gap-0.5 border-b border-border bg-muted/40 px-2 py-1">
           <ToolbarButton
@@ -141,17 +141,17 @@ export function NotesEditor({ initialContent, onChange, onSave }: NotesEditorPro
       {/* Link modal */}
       {linkModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-[var(--color-scrim)]" onClick={() => setLinkModalOpen(false)} />
+          <div className="absolute inset-0 bg-scrim" onClick={() => setLinkModalOpen(false)} />
           <div
             data-link-modal
-            className="relative z-10 w-full max-w-sm rounded-2xl border border-border bg-card p-4 shadow-elevation-3"
+            className="relative z-10 w-full max-w-sm rounded-sheet border border-border bg-card p-4 shadow-xl"
           >
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-medium text-foreground">Insert link</h3>
+              <h3 className="text-title-sm font-medium text-foreground">Insert link</h3>
               <button
                 type="button"
                 onClick={() => setLinkModalOpen(false)}
-                className="rounded p-1 text-muted-foreground hover:text-foreground"
+                className="rounded-mark p-1 text-muted-foreground hover:text-foreground"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -167,7 +167,7 @@ export function NotesEditor({ initialContent, onChange, onSave }: NotesEditorPro
                 if (e.key === 'Enter') applyLink();
                 if (e.key === 'Escape') setLinkModalOpen(false);
               }}
-              className="w-full rounded-md border border-border bg-muted px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+              className="w-full rounded-inset border border-border bg-muted px-3 py-1.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
             />
 
             <div className="mt-3 flex items-center justify-between">
@@ -186,14 +186,14 @@ export function NotesEditor({ initialContent, onChange, onSave }: NotesEditorPro
                 <button
                   type="button"
                   onClick={() => setLinkModalOpen(false)}
-                  className="rounded border border-border px-3 py-1 text-xs text-muted-foreground hover:text-foreground"
+                  className="rounded-mark border border-border px-3 py-1 text-xs text-muted-foreground hover:text-foreground"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={applyLink}
-                  className="rounded bg-primary px-3 py-1 text-xs text-primary-foreground"
+                  className="rounded-mark bg-primary px-3 py-1 text-xs text-primary-foreground"
                 >
                   Apply
                 </button>
@@ -222,7 +222,7 @@ function ToolbarButton({
       type="button"
       title={title}
       onClick={onClick}
-      className={`rounded p-1.5 transition-colors ${
+      className={`rounded-mark p-1.5 transition-colors ${
         active
           ? 'bg-primary text-primary-foreground'
           : 'text-muted-foreground hover:bg-muted hover:text-foreground'

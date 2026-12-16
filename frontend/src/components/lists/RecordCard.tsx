@@ -32,7 +32,7 @@ function Title({ title, href, className }: { title: string; href?: string; class
     <h3 className={cn('text-base leading-snug font-medium text-ink break-words', className)}>
       <Link
         href={href}
-        className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-lg focus-visible:after:outline-2 focus-visible:after:outline-ring hover:underline"
+        className="rounded-item outline-none after:absolute after:inset-0 after:rounded-card focus-visible:after:outline-2 focus-visible:after:outline-ring hover:underline"
       >
         {title}
       </Link>
@@ -42,7 +42,7 @@ function Title({ title, href, className }: { title: string; href?: string; class
 
 function RecordIcon({ icon: Icon }: { icon: LucideIcon }) {
   return (
-    <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface-sunken text-tertiary">
+    <span className="grid size-10 shrink-0 place-items-center rounded-inset bg-surface-sunken text-ink-tertiary">
       <Icon className="size-5" strokeWidth={1.5} aria-hidden="true" />
     </span>
   );

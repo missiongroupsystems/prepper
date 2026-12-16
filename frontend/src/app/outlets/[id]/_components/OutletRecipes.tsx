@@ -103,7 +103,7 @@ export function OutletRecipes({ outletId, outletName, outletRecipes, parentRecip
     <>
       <section className="flex flex-col gap-3" aria-labelledby="outlet-recipes">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="outlet-recipes" className="text-lg">
+          <h2 id="outlet-recipes" className="text-title-sm">
             Dishes
           </h2>
           {outletRecipes.length > 0 && addButton}
@@ -168,7 +168,7 @@ export function OutletRecipes({ outletId, outletName, outletRecipes, parentRecip
       {parentRecipes.length > 0 && (
         <section className="flex flex-col gap-3" aria-labelledby="parent-recipes">
           <div className="flex flex-col gap-1">
-            <h2 id="parent-recipes" className="text-lg">
+            <h2 id="parent-recipes" className="text-title-sm">
               From the parent brand
             </h2>
             <p className="text-sm text-muted-foreground">Inherited dishes. Change them on the brand.</p>

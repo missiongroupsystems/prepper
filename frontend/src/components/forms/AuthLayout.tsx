@@ -24,7 +24,7 @@ export function AuthLayout({
       <BrandLogo className="h-7 text-ink" />
       <Card className="flex w-full max-w-[25rem] flex-col gap-6 p-6 sm:p-8">
         <div className="flex flex-col gap-1.5 text-center">
-          <h1 className="text-xl leading-tight">{title}</h1>
+          <h1 className="text-display leading-tight">{title}</h1>
           <p className="text-sm text-muted-foreground">{description}</p>
         </div>
         {children}
@@ -37,7 +37,7 @@ export function AuthLayout({
 /** The form-level error under the fields — one alert, the danger tone. */
 export function AuthError({ children }: { children: ReactNode }) {
   return (
-    <div role="alert" className="rounded-md bg-danger-subtle px-3 py-2.5 text-sm text-danger">
+    <div role="alert" className="rounded-inset bg-error-tint px-3 py-2.5 text-sm text-error">
       {children}
     </div>
   );

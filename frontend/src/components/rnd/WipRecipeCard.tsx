@@ -35,12 +35,12 @@ export function WipRecipeCard({ recipe, isOwned }: WipRecipeCardProps) {
 
   return (
     <>
-      <Card className="relative flex flex-col gap-3 border-l-2 border-l-accent">
+      <Card className="relative flex flex-col gap-3 border-l-2 border-l-primary">
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <Link
               href={`/rnd/r/${recipe.id}`}
-              className="text-base font-medium text-ink after:absolute after:inset-0 after:rounded-lg hover:underline"
+              className="text-base font-medium text-ink after:absolute after:inset-0 after:rounded-card hover:underline"
             >
               {formatDisplayName(recipe.name)}
             </Link>
@@ -53,14 +53,14 @@ export function WipRecipeCard({ recipe, isOwned }: WipRecipeCardProps) {
 
         <div className="flex flex-wrap items-center gap-2">
           <RecipeStatusBadge status={recipe.status} />
-          {isOwned && <Badge variant="info" className="text-[13px]">Yours</Badge>}
+          {isOwned && <Badge variant="info" className="text-meta">Yours</Badge>}
         </div>
 
         <div className="flex flex-col gap-2">
-          <p className="text-[13px] font-medium text-muted-foreground">Tasting sessions</p>
+          <p className="text-meta font-medium text-muted-foreground">Tasting sessions</p>
           <div className="relative z-10 flex flex-wrap items-center gap-1.5">
             {sessions.map((session) => (
-              <Badge key={session.id} className="gap-1 text-[13px]">
+              <Badge key={session.id} className="gap-1 text-meta">
                 <Wine className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
                 {session.name}
               </Badge>

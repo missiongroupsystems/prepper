@@ -6,103 +6,106 @@
 /*
  * Mission Recipes — design-system foundation.
  *
- * Visual authority: the Mission Systems CI styleguide, as implemented by Mission Workforce
- * (the suite's reference app). Raw values live in `styles/tokens.css` (`:root` + `.dark`, the
- * only place hex appears); this file maps them to Tailwind with `@theme inline` so utilities
- * resolve through the live token and dark mode propagates for free.
+ * Visual authority: Mission Sourcing's design language (the Mission Systems / Launchpad look),
+ * contract in Sourcing's docs/references/design-system.md. Raw values live in
+ * `styles/tokens.css` as HSL triplets; this file maps them to Tailwind with `@theme inline`
+ * (`hsl(var(--x))`), so utilities resolve through the live token and dark mode is free.
  *
  * Dark is a shipped theme: chosen via the theme toggle, stamped before first paint by the
  * no-flash script in app/layout.tsx (lib/theme.ts). A raw rgba/hex in a component is
  * therefore a dark-mode bug.
  */
 
-/* `dark:` targets an explicit `.dark` class on <html>, never the OS media query. */
-@custom-variant dark (&:is(.dark *));
-
-/* Satoshi — the one product typeface (§1.1). Self-hosted variable font, weight axis
-   300–900, normal + italic. Body 400; headings and emphasis 500; nothing bolder. */
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-Variable.woff2") format("woff2-variations");
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-VariableItalic.woff2") format("woff2-variations");
-  font-weight: 300 900;
-  font-style: italic;
-  font-display: swap;
-}
+/* Class-based dark, not prefers-color-scheme. `:where()` keeps specificity at 0 and matches
+   `html.dark` itself as well as its descendants (as in Sourcing). */
+@custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Tailwind theme mapping.
- *
- * Two families of names share this map:
- * - Workforce names (surface-*, ink, muted-deep, hairline, accent, success, status-*, …) —
- *   what Phase 2 primitives use.
- * - The shadcn-era names this app's ~140 files already use (card, muted-foreground,
- *   secondary, muted, destructive, background-contrast, …), re-pointed onto the same tokens.
- *
- * Collisions, resolved in favour of the existing call sites: `muted` and `secondary` are
- * SURFACES here (`bg-muted`, `bg-secondary` = sunken), not Workforce's text tones. For text,
- * use `text-muted-foreground` / `text-muted-deep` (secondary) and `text-tertiary`.
+ * Tailwind theme mapping — Sourcing's names. `primary` is the brand (ink); `accent` is the
+ * HOVER surface (shadcn's meaning), never the brand. `muted` and `secondary` are surfaces; for
+ * text use `text-muted-foreground` / `text-ink-secondary` and `text-ink-tertiary`.
  */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
+  /* Stock shadow utilities wear the ink-tinted elevations. */
+  --shadow-sm: var(--elevation-1);
+  --shadow-md: var(--elevation-2);
+  --shadow-lg: var(--elevation-2);
+  --shadow-xl: var(--elevation-3);
 
-  --color-surface-sunken: var(--surface-sunken);
-  --color-surface-hover: var(--surface-hover);
-  --color-surface-active: var(--surface-active);
-  --color-surface-selected: var(--surface-selected);
-  --color-background-contrast: var(--surface-selected);
-  --color-secondary: var(--surface-sunken);
-  --color-secondary-foreground: var(--ink);
-  --color-muted: var(--surface-sunken);
-  --color-muted-foreground: var(--text-secondary);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-border-strong: hsl(var(--border-strong));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-toast: hsl(var(--toast));
+  --color-toast-foreground: hsl(var(--toast-foreground));
+  /* Already a full colour (carries alpha), so it is NOT wrapped in hsl(). */
+  --color-toast-border: var(--toast-border);
+  --color-scrim: hsl(var(--dialog-overlay));
+  --color-background-contrast: hsl(var(--background-contrast));
 
-  --color-ink: var(--ink);
-  --color-muted-deep: var(--muted-deep);
-  --color-tertiary: var(--text-tertiary);
-  --color-faded: var(--faded);
-  --color-disabled: var(--text-disabled);
-  --color-placeholder: var(--placeholder);
-  --color-dark: var(--dark);
+  /* Typography (Launchpad): Instrument Sans for text, Geist for headings, Geist Mono for IDs,
+     codes and figures. */
+  --font-sans: var(--font-sans-seam);
+  --font-mono: var(--font-ui-code), ui-monospace, monospace;
+  --font-display: var(--font-display-seam);
 
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-press: var(--accent-press);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-ring: var(--ring);
+  --color-surface-accent: hsl(var(--brand));
+  --color-surface-sunken: hsl(var(--surface-sunken));
+  --color-surface-selected: hsl(var(--surface-selected));
+  --color-surface-band: hsl(var(--surface-band));
+  --color-surface-hover: hsl(var(--surface-hover));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-skeleton: hsl(var(--skeleton));
+  --color-control-off: hsl(var(--control-off));
+  --color-inverse: hsl(var(--inverse));
+  --color-ink: hsl(var(--ink));
+  --color-ink-secondary: hsl(var(--ink-secondary));
+  --color-ink-tertiary: hsl(var(--ink-tertiary));
 
-  --color-line: var(--line);
-  --color-border: var(--border);
-  --color-hairline: var(--hairline);
-  --color-hairline-strong: var(--hairline-strong);
-  --color-input: var(--input);
-  --color-control: var(--input);
-  --color-track: var(--track);
-  --color-scrim: var(--scrim);
+  --color-brand: hsl(var(--brand));
+  --color-brand-tint: hsl(var(--brand-tint));
+  --color-brand-strong: hsl(var(--brand-strong));
+  --color-neutral: hsl(var(--neutral));
+  --color-neutral-tint: hsl(var(--neutral-tint));
+  --color-neutral-strong: hsl(var(--neutral-strong));
+  --color-plum: hsl(var(--plum));
+  --color-plum-tint: hsl(var(--plum-tint));
+  --color-plum-strong: hsl(var(--plum-strong));
+  --color-plum-foreground: hsl(var(--plum-foreground));
+  --color-error: hsl(var(--error));
+  --color-error-tint: hsl(var(--error-tint));
+  --color-error-strong: hsl(var(--error-strong));
+  --color-warning: hsl(var(--warning));
+  --color-warning-tint: hsl(var(--warning-tint));
+  --color-warning-strong: hsl(var(--warning-strong));
+  --color-success: hsl(var(--success));
+  --color-success-tint: hsl(var(--success-tint));
+  --color-success-strong: hsl(var(--success-strong));
+  --color-info: hsl(var(--info));
+  --color-info-tint: hsl(var(--info-tint));
+  --color-info-strong: hsl(var(--info-strong));
+  --color-feedback-error: hsl(var(--error));
+  --color-feedback-warning: hsl(var(--warning));
+  --color-feedback-success: hsl(var(--success));
+  --color-feedback-info: hsl(var(--info));
 
-  --color-success: var(--success);
-  --color-success-subtle: var(--success-subtle);
-  --color-warning: var(--warning);
-  --color-warning-subtle: var(--warning-subtle);
-  --color-danger: var(--danger);
-  --color-danger-subtle: var(--danger-subtle);
-  --color-destructive: var(--danger);
-  --color-destructive-foreground: var(--danger-foreground);
-  --color-info: var(--info);
-  --color-info-subtle: var(--info-subtle);
-
+  /* Recipes' status vocabulary (already full colours in tokens.css). */
   --color-status-draft: var(--status-draft);
   --color-status-draft-bg: var(--status-draft-bg);
   --color-status-pending: var(--status-pending);
@@ -116,27 +119,46 @@
   --color-status-alt: var(--status-alt);
   --color-status-alt-bg: var(--status-alt-bg);
 
-  --font-sans: var(--font-sans-seam);
-  --font-display: var(--font-display-seam);
-  /* One mono for IDs / SKUs / codes (§5.4) — system stack, no webfont. Never for prose;
-     numerics in Satoshi use `tnum`. */
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Border radius scale — fixed px, as Sourcing. Prefer the role tokens below. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
 
-  --radius-sm: var(--radius-sm);
-  --radius-md: var(--radius-md);
-  --radius-lg: var(--radius-lg);
-  --radius-xl: var(--radius-xl);
-  --radius-2xl: var(--radius-xl);
-  --radius-pill: var(--radius-pill);
+  /* Radii by ROLE. Prefer these on components. */
+  --radius-control: 10px; /* a field */
+  --radius-button: 9999px; /* pill */
+  --radius-card: 12px;
+  --radius-tile: 12px;
+  --radius-sheet: 16px; /* dialogs, side panels, popovers */
+  --radius-badge: 9999px; /* pill */
+  --radius-inset: 8px; /* a panel or well nested inside a card */
+  --radius-item: 6px; /* a row, menu item, chip or thumbnail inside a control or list */
+  --radius-mark: 4px; /* a tiny mark: swatch, key cap, skeleton line, checkbox */
+  --radius-float: 28px; /* a panel floating over the page */
 
-  --shadow-card: var(--shadow-card);
-  --shadow-pop: var(--shadow-pop);
-  --shadow-elevation-1: var(--shadow-card);
-  --shadow-elevation-2: var(--shadow-raised);
-  --shadow-elevation-3: var(--shadow-pop);
+  /* The one movement curve (Launchpad settle). Use `ease-settle`, never a literal cubic-bezier. */
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --ease-out-expo: var(--ease-out-expo);
-  --ease-out-soft: var(--ease-out-soft);
+  /* Type roles: the Launchpad ladder. */
+  --text-label: 10.5px;
+  --text-label--line-height: 1.3;
+  --text-figure-xs: 11px;
+  --text-figure-xs--line-height: 1.3;
+  --text-caption: 11.5px;
+  --text-caption--line-height: 1.35;
+  --text-meta: 13px;
+  --text-meta--line-height: 1.4;
+  --text-row: 13.5px;
+  --text-row--line-height: 1.45;
+  --text-title-sm: 15px;
+  --text-title-sm--line-height: 1.3;
+  --text-title: 17px;
+  --text-title--line-height: 1.3;
+  --text-display: 22px;
+  --text-display--line-height: 1.2;
+  --text-page: 28px;
+  --text-page--line-height: 1.15;
 
   --spacing-rail: var(--shell-rail);
   --spacing-rail-narrow: var(--shell-rail-narrow);
@@ -146,18 +168,24 @@
 
 /* Base layer (§5 weight band and heading tracking, §10.2 focus, scrollbars). */
 @layer base {
+  /* A bare `border` draws the hairline token, not currentColor (Tailwind 4's default), so
+     unclassed dividers stop rendering solid ink. */
+  *, ::before, ::after {
+    border-color: var(--color-border);
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
 
   body {
-    background: var(--background);
-    color: var(--foreground);
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
     font-family: var(--font-sans);
-    font-weight: 400; /* body is Regular 400; 300 only for ≥24px display */
-    font-size: 14px;
-    line-height: 1.5;
+    font-weight: 400;
+    font-size: 13px; /* Sourcing's body: 13px / 1.45 */
+    line-height: 1.45;
     font-synthesis: none; /* a stray 600/700 never fakes a bolder cut */
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -167,7 +195,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     font-weight: 500;
-    color: var(--ink);
+    color: hsl(var(--ink));
     text-wrap: pretty;
   }
 
@@ -184,60 +212,78 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* §10.2 — :focus-visible, never :focus. */
-  :focus-visible {
-    outline: 2px solid var(--ring);
+  /* Lucide icons — 1.5 stroke, as Sourcing. */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
+  /* :focus-visible, never :focus. A 2px ink ring, 2px offset. Text fields are left out: as in
+     Sourcing they show focus with a deeper fill and a soft ink hairline (ui/Input). */
+  :focus-visible:not(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select, [role="combobox"]) {
+    outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    background: hsl(var(--brand) / 0.12);
   }
 
   /* Thin, track-less scrollbars with an inset rounded thumb. */
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--faded) 45%, transparent) transparent;
+    scrollbar-color: hsl(var(--ink-tertiary) / 0.4) transparent;
   }
   *::-webkit-scrollbar { width: 10px; height: 10px; }
   *::-webkit-scrollbar-track { background: transparent; }
   *::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--faded) 45%, transparent);
+    background: hsl(var(--ink-tertiary) / 0.4);
     border: 3px solid transparent;
     background-clip: padding-box;
-    border-radius: var(--radius-pill);
+    border-radius: 9999px;
   }
 }
 
-/* Hairline utilities — 0.5px tinted lines for cards, tables and dividers (§3.4). */
-@utility hairline { border: 0.5px solid var(--hairline); }
-@utility hairline-t { border-top: 0.5px solid var(--hairline); }
-@utility hairline-b { border-bottom: 0.5px solid var(--hairline); }
-@utility hairline-l { border-left: 0.5px solid var(--hairline); }
-@utility hairline-r { border-right: 0.5px solid var(--hairline); }
-@utility hairline-strong { border: 0.5px solid var(--hairline-strong); }
+/* Hairline utilities — 1px lines in the border token for cards, tables and dividers. Sourcing
+   draws its edges with a plain `border` (the base layer colours it); these stay as the
+   Recipes shorthand for the same line. */
+@utility hairline { border: 1px solid hsl(var(--border)); }
+@utility hairline-t { border-top: 1px solid hsl(var(--border)); }
+@utility hairline-b { border-bottom: 1px solid hsl(var(--border)); }
+@utility hairline-l { border-left: 1px solid hsl(var(--border)); }
+@utility hairline-r { border-right: 1px solid hsl(var(--border)); }
+@utility hairline-strong { border: 1px solid hsl(var(--border-strong)); }
 
 /* Tabular figures — money, quantities, every number that aligns in a column (§5.3).
    `tnum` is the suite name; `tabular` is this app's original alias. */
+/* Hides a scroll container's scrollbar while it still scrolls (wheel, trackpad, touch, keyboard).
+   Worn by TabRail and any sideways strip of chips: they scroll on a narrow screen and must never
+   show a bar under themselves. Tables keep theirs. */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @utility tnum { font-variant-numeric: tabular-nums; }
 @utility tabular { font-variant-numeric: tabular-nums; }
 
 /* Eyebrow above a page title — 12px, tertiary, sentence case. Not accent-coloured. */
 @utility eyebrow {
-  color: var(--text-tertiary);
+  color: hsl(var(--ink-tertiary));
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1.4;
 }
 
-/* Nav section eyebrow (§7.3) — the ONE uppercase exception in the product. */
+/* Nav group header — sentence case, as Sourcing's rail (no uppercase anywhere). */
 @utility nav-eyebrow {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
+  line-height: 1.35;
+  color: hsl(var(--ink-tertiary));
 }
 
 /* Tier-2 status colour pairs (§12.4) — tint background + status-colour text. */
@@ -264,8 +310,8 @@
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
-    border-radius: var(--radius-pill);
-    font-size: 12px;
+    border-radius: 9999px;
+    font-size: 11.5px;
     font-weight: 500;
     line-height: 1.4;
     transition: color var(--dur-quick) ease, background-color var(--dur-quick) ease;
@@ -275,9 +321,9 @@
   .status-approved,
   .status-active,
   .status-optimal { background-color: var(--status-settled-bg); color: var(--status-settled); }
-  .status-archived,
   .status-low { background-color: var(--status-blocked-bg); color: var(--status-blocked); }
-  .status-inactive { background-color: var(--surface-sunken); color: var(--text-secondary); }
+  .status-archived,
+  .status-inactive { background-color: hsl(var(--surface-sunken)); color: hsl(var(--ink-secondary)); }
   .status-excess { background-color: var(--status-attention-bg); color: var(--status-attention); }
 }
 

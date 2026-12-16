@@ -48,7 +48,7 @@ export function NewIngredientForm({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 rounded-lg bg-card p-3 hairline">
+    <form onSubmit={handleSubmit} className="space-y-3 rounded-card bg-card p-3 hairline">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor={`${id}-name`}>Name</Label>
         <Input id={`${id}-name`} value={name} onChange={(e) => setName(e.target.value)} autoFocus />

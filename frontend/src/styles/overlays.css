@@ -34,27 +34,27 @@ html[data-scroll-locked] {
 @layer utilities {
   /* Dialogs and toasts appearing: opacity + 6px rise, 200ms. */
   .animate-fade-in {
-    animation: ms-fade-in var(--dur-entrance) var(--ease-out-expo) both;
+    animation: ms-fade-in var(--dur-entrance) var(--ease-settle) both;
   }
   /* Menus, popovers and select lists: the same shape at 160ms. */
   .animate-pop-in {
-    animation: ms-fade-in var(--dur-base) var(--ease-out-expo) both;
+    animation: ms-fade-in var(--dur-base) var(--ease-settle) both;
   }
   .animate-scrim-in {
     animation: ms-scrim-in var(--dur-entrance) linear both;
   }
   .animate-slide-in-right {
-    animation: ms-slide-in-right var(--dur-entrance) var(--ease-out-expo) both;
+    animation: ms-slide-in-right var(--dur-entrance) var(--ease-settle) both;
   }
   .animate-slide-in-left {
-    animation: ms-slide-in-left var(--dur-entrance) var(--ease-out-expo) both;
+    animation: ms-slide-in-left var(--dur-entrance) var(--ease-settle) both;
   }
   .animate-sheet-up {
-    animation: ms-sheet-up var(--dur-entrance) var(--ease-out-expo) both;
+    animation: ms-sheet-up var(--dur-entrance) var(--ease-settle) both;
   }
   /* THE overlay backdrop for every Dialog, SidePanel and sheet — one place to change the look. */
   .scrim {
-    background-color: var(--scrim);
+    background-color: hsl(var(--dialog-overlay));
   }
 }
 

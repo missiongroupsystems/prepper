@@ -153,7 +153,7 @@ export function SupplierLinksTable({ links, counterpart, onUpdate, onRemove, emp
               <StackedCell label="Unit cost" numeric>
                 <span>
                   {formatCurrency(unitCost(link))}
-                  <span className="text-tertiary"> / {link.pack_unit}</span>
+                  <span className="text-ink-tertiary"> / {link.pack_unit}</span>
                 </span>
               </StackedCell>
               <StackedActionsCell>

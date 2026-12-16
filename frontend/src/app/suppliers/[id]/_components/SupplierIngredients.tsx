@@ -80,7 +80,7 @@ export function SupplierIngredients({ supplierId, supplierName }: { supplierId: 
   return (
     <section className="flex flex-col gap-3" aria-labelledby="supplier-ingredients">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="supplier-ingredients" className="text-lg">
+        <h2 id="supplier-ingredients" className="text-title-sm">
           Ingredients
         </h2>
         <Button variant="secondary" onClick={() => setPanelOpen(true)}>

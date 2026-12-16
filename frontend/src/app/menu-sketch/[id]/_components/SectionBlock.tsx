@@ -97,7 +97,7 @@ export function SectionBlock({
           onClick={() => setConfirmDeleteSection(true)}
           aria-label={`Delete ${sectionLabel}`}
           title="Delete section"
-          className={cn(quietIconClasses, 'hover:text-danger')}
+          className={cn(quietIconClasses, 'hover:text-error')}
         >
           <X className="size-4" strokeWidth={1.5} aria-hidden="true" />
         </button>

@@ -55,7 +55,7 @@ export function FollowUps({ recipeId, tastingNotes }: { recipeId: number; tastin
             <li
               key={item.noteId}
               className={cn(
-                'flex items-start gap-3 rounded-md p-3 hairline',
+                'flex items-start gap-3 rounded-inset p-3 hairline',
                 item.checked ? 'bg-surface-sunken' : 'bg-card',
                 isUpdating && 'opacity-60'
               )}
@@ -77,7 +77,7 @@ export function FollowUps({ recipeId, tastingNotes }: { recipeId: number; tastin
                   {item.text}
                 </span>
                 {item.sessionName && (
-                  <span className="text-[13px] text-muted-foreground">
+                  <span className="text-meta text-muted-foreground">
                     From {item.sessionName}
                     {item.sessionDate && ` · ${formatTastingDate(item.sessionDate)}`}
                   </span>

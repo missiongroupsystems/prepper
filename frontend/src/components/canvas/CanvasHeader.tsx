@@ -39,8 +39,8 @@ function CostSummary({ canvasCost, metadata }: { canvasCost: number; metadata: R
         <li
           className={cn(
             chipClasses,
-            isProfit && 'bg-success-subtle text-success',
-            isLoss && 'bg-danger-subtle text-danger'
+            isProfit && 'bg-success-tint text-success',
+            isLoss && 'bg-error-tint text-error'
           )}
         >
           {isProfit ? '+' : ''}
@@ -84,7 +84,7 @@ function CanvasDetails({
       <div className="flex flex-col gap-1.5">
         <Label htmlFor={`${id}-price`}>Selling price</Label>
         <div className="relative">
-          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-tertiary">$</span>
+          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-ink-tertiary">$</span>
           <NumericInput
             id={`${id}-price`}
             value={metadata.selling_price}
@@ -104,7 +104,7 @@ function CanvasDetails({
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <span className="text-[13px] leading-5 font-medium text-muted-foreground">Visibility</span>
+        <span className="text-meta leading-5 font-medium text-muted-foreground">Visibility</span>
         <div className="flex h-9 items-center max-sm:h-11">
           <Checkbox
             checked={metadata.is_public}
@@ -145,7 +145,7 @@ export function CanvasHeader({
             className="h-10 border-transparent bg-transparent px-2 text-lg font-medium hover:border-input focus-visible:border-input max-sm:h-11"
           />
           {(rootRecipeName || currentVersion) && (
-            <p className="px-2 text-sm text-tertiary">
+            <p className="px-2 text-sm text-ink-tertiary">
               {rootRecipeName ? `Based on ${rootRecipeName}` : 'Original'}
               {currentVersion ? ` · v${currentVersion}` : ''}
             </p>

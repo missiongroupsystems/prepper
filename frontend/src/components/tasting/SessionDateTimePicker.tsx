@@ -16,8 +16,8 @@ import { cn } from '@/lib/utils';
 import { HOURS, MINUTES, formatTimeOfDay, type Meridiem, type TimeOfDay } from './sessionDate';
 
 const DAY_PICKER_THEME = {
-  '--rdp-accent-color': 'var(--color-brand-accent)',
-  '--rdp-accent-background-color': 'var(--surface-selected)',
+  '--rdp-accent-color': 'hsl(var(--brand))',
+  '--rdp-accent-background-color': 'hsl(var(--surface-selected))',
 } as CSSProperties;
 
 interface SessionDateTimePickerProps {
@@ -69,12 +69,12 @@ export function SessionDateTimePicker({
         onClick={() => onOpenChange(!open)}
         aria-expanded={open}
         aria-describedby={describedBy}
-        className={cn(controlClasses, controlHeight, 'flex w-full items-center gap-2 text-left', invalid && 'border-danger')}
+        className={cn(controlClasses, controlHeight, 'flex w-full items-center gap-2 text-left', invalid && 'border-error')}
       >
-        <Calendar className="size-4 shrink-0 text-tertiary" strokeWidth={1.5} aria-hidden="true" />
+        <Calendar className="size-4 shrink-0 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
         <span>{format(date, 'd MMMM yyyy')}</span>
-        <span className="text-tertiary" aria-hidden="true">·</span>
-        <Clock className="size-4 shrink-0 text-tertiary" strokeWidth={1.5} aria-hidden="true" />
+        <span className="text-ink-tertiary" aria-hidden="true">·</span>
+        <Clock className="size-4 shrink-0 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
         <span className="tabular-nums">{formatTimeOfDay(time)}</span>
       </button>
 
@@ -83,7 +83,7 @@ export function SessionDateTimePicker({
           ref={panelRef}
           role="dialog"
           aria-label="Choose date and time"
-          className="absolute top-full left-0 z-20 mt-1 rounded-lg border border-line bg-popover p-3 shadow-pop"
+          className="absolute top-full left-0 z-20 mt-1 rounded-card border border-border bg-popover p-3 shadow-[var(--shadow-popover)]"
         >
           <DayPicker
             mode="single"
@@ -91,8 +91,8 @@ export function SessionDateTimePicker({
             onSelect={(next) => next && onDateChange(next)}
             style={DAY_PICKER_THEME}
           />
-          <div className="mt-3 flex flex-col gap-1.5 border-t border-line pt-3">
-            <p id={timeLabelId} className="text-[13px] font-medium text-muted-foreground">
+          <div className="mt-3 flex flex-col gap-1.5 border-t border-border pt-3">
+            <p id={timeLabelId} className="text-meta font-medium text-muted-foreground">
               Time
             </p>
             <div role="group" aria-labelledby={timeLabelId} className="flex items-center gap-2">

@@ -161,7 +161,7 @@ export function WastageInput({
         min={0}
         max={MAX_WASTAGE}
       />
-      <span className="text-sm text-tertiary">%</span>
+      <span className="text-sm text-ink-tertiary">%</span>
     </div>
   );
 }
@@ -199,7 +199,7 @@ export function LineCost({
   unit: string;
   stacked?: boolean;
 }) {
-  if (unitPrice == null) return <span className="text-sm text-tertiary">No pricing</span>;
+  if (unitPrice == null) return <span className="text-sm text-ink-tertiary">No pricing</span>;
   return (
     <span className="text-sm tabular-nums text-muted-foreground">
       <span className="font-medium text-ink">{formatCurrency(quantity * unitPrice)}</span>

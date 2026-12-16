@@ -35,7 +35,7 @@ export function CanvasFooter({
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <p className="min-w-0 truncate text-sm text-tertiary" aria-live="polite">
+      <p className="min-w-0 truncate text-sm text-ink-tertiary" aria-live="polite">
         {isSaving ? 'Saving…' : isForking ? 'Forking…' : hasUnsavedChanges ? (
           <span className="font-medium text-warning">Unsaved changes</span>
         ) : isNew ? (

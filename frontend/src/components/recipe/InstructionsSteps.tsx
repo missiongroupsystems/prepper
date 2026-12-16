@@ -100,7 +100,7 @@ export function InstructionsSteps({ recipe, canEdit }: InstructionsStepsProps) {
 
   if (steps.length === 0) {
     return (
-      <div className="rounded-lg border-2 border-dashed border-border p-8 text-center">
+      <div className="rounded-card border-2 border-dashed border-border p-8 text-center">
         <p className="text-muted-foreground">No steps yet</p>
         <p className="mt-1 text-sm text-muted-foreground">
           Write freeform instructions and click &quot;Format into steps&quot;, or add steps manually

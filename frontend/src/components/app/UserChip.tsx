@@ -41,8 +41,8 @@ export function UserChip({ compact = false }: { compact?: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        'grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-[11px] font-medium text-accent',
-        compact && 'max-lg:size-11 max-lg:text-[13px]'
+        'grid size-8 shrink-0 place-items-center rounded-full bg-brand-tint text-figure-xs font-medium text-primary',
+        compact && 'max-lg:size-11 max-lg:text-meta'
       )}
     >
       {initialsOf(name)}
@@ -61,17 +61,17 @@ export function UserChip({ compact = false }: { compact?: boolean }) {
         className={cn(
           compact
             ? 'rounded-full'
-            : 'rail-chip flex w-full items-center gap-2.5 rounded-lg border border-line p-2 text-left transition-colors duration-(--dur-quick) hover:bg-surface-hover'
+            : 'rail-chip flex h-10 w-full items-center gap-2.5 rounded-control px-1.5 text-left transition-colors duration-(--dur-quick) hover:bg-surface-hover'
         )}
       >
         {avatar}
         {!compact && (
           <>
             <span className="rail-label flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-[13px] font-medium leading-tight text-ink">{name}</span>
-              <span className="truncate text-[11px] leading-tight text-tertiary">{role}</span>
+              <span className="truncate text-meta font-medium leading-tight text-ink">{name}</span>
+              <span className="truncate text-figure-xs leading-tight text-ink-tertiary">{role}</span>
             </span>
-            <ChevronsUpDown className="rail-label size-4 shrink-0 text-tertiary" strokeWidth={1.5} aria-hidden="true" />
+            <ChevronsUpDown className="rail-label size-4 shrink-0 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
           </>
         )}
       </button>
@@ -82,26 +82,26 @@ export function UserChip({ compact = false }: { compact?: boolean }) {
           role="dialog"
           aria-label="Account"
           className={cn(
-            'absolute z-50 flex w-64 flex-col gap-1 rounded-lg border border-line bg-popover p-1.5 text-popover-foreground shadow-pop',
+            'absolute z-50 flex w-64 flex-col gap-1 rounded-card border border-border bg-popover p-1.5 text-popover-foreground shadow-[var(--shadow-popover)]',
             compact ? 'right-0 top-full mt-2' : 'bottom-full left-0 mb-2'
           )}
         >
           <div className="px-2.5 pb-2 pt-1.5">
-            <p className="truncate text-[13px] font-medium text-ink">{name}</p>
-            <p className="truncate text-[11px] text-tertiary">{email && email !== name ? `${role} · ${email}` : role}</p>
+            <p className="truncate text-meta font-medium text-ink">{name}</p>
+            <p className="truncate text-figure-xs text-ink-tertiary">{email && email !== name ? `${role} · ${email}` : role}</p>
           </div>
-          <div className="flex flex-col gap-1.5 border-t border-line px-2.5 py-2.5">
-            <p className="text-[11px] text-tertiary">Theme</p>
+          <div className="flex flex-col gap-1.5 border-t border-border px-2.5 py-2.5">
+            <p className="text-figure-xs text-ink-tertiary">Theme</p>
             <ThemeToggle className="w-full justify-between" />
           </div>
-          <div className="border-t border-line pt-1">
+          <div className="border-t border-border pt-1">
             <button
               type="button"
               onClick={() => {
                 setOpen(false);
                 void signOut();
               }}
-              className="flex min-h-11 w-full items-center gap-2.5 rounded-md px-2.5 text-sm text-danger transition-colors duration-(--dur-quick) hover:bg-danger-subtle lg:min-h-9"
+              className="flex min-h-11 w-full items-center gap-2.5 rounded-inset px-2.5 text-sm text-error transition-colors duration-(--dur-quick) hover:bg-error-tint lg:min-h-9"
             >
               <LogOut className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
               Sign out

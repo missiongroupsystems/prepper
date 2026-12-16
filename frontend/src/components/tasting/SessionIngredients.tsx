@@ -43,16 +43,16 @@ export function SessionIngredients({
 }) {
   return (
     <section aria-labelledby="session-ingredients-heading" className="flex flex-col gap-4">
-      <h2 id="session-ingredients-heading" className="flex items-center gap-2 text-lg font-medium text-ink">
+      <h2 id="session-ingredients-heading" className="flex items-center gap-2 text-title-sm font-medium text-ink">
         <Carrot className="size-5 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
         Ingredients
-        {ingredients.length > 0 && <Badge className="text-[13px] tabular-nums">{ingredients.length}</Badge>}
+        {ingredients.length > 0 && <Badge className="text-meta tabular-nums">{ingredients.length}</Badge>}
       </h2>
 
       {isLoading && (
         <div className="flex flex-col gap-2">
-          <Skeleton className="h-16 rounded-lg" />
-          <Skeleton className="h-16 rounded-lg" />
+          <Skeleton className="h-16 rounded-card" />
+          <Skeleton className="h-16 rounded-card" />
         </div>
       )}
 
@@ -61,7 +61,7 @@ export function SessionIngredients({
       )}
 
       {!isLoading && ingredients.length > 0 && (
-        <ul className="flex flex-col divide-y divide-line rounded-lg bg-card hairline">
+        <ul className="flex flex-col divide-y divide-border rounded-card bg-card hairline">
           {ingredients.map((item) => {
             const { code, name } = displayNameParts(item.name);
             return (
@@ -70,19 +70,19 @@ export function SessionIngredients({
                   {code && <EntityCode>{code}</EntityCode>}
                   <Link
                     href={`/tastings/${sessionId}/i/${item.id}`}
-                    className="text-[15px] font-medium text-ink hover:underline"
+                    className="text-title-sm font-medium text-ink hover:underline"
                   >
                     {name}
                   </Link>
                   <div className="flex flex-wrap gap-1.5">
                     {item.recipe_names.map((rn) => (
-                      <Badge key={rn} className="text-[13px]">
+                      <Badge key={rn} className="text-meta">
                         {formatDisplayName(rn)}
                       </Badge>
                     ))}
                   </div>
                 </div>
-                {item.base_unit && <Badge className="shrink-0 text-[13px]">{item.base_unit}</Badge>}
+                {item.base_unit && <Badge className="shrink-0 text-meta">{item.base_unit}</Badge>}
               </li>
             );
           })}

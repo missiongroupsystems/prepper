@@ -31,8 +31,8 @@ export default function EditMenuPage({ params }: EditMenuPageProps) {
     return (
       <Page>
         <SectionHeader eyebrow="Kitchen · Menus" title="Edit menu" />
-        <Skeleton className="h-64 rounded-lg" />
-        <Skeleton className="h-40 rounded-lg" />
+        <Skeleton className="h-64 rounded-card" />
+        <Skeleton className="h-40 rounded-card" />
       </Page>
     );
   }

@@ -104,7 +104,7 @@ export function TopAppBar() {
                 key={tab.id}
                 onClick={() => handleTabClick(tab.id)}
                 className={cn(
-                  'px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-150',
+                  'px-3 py-1.5 text-sm font-medium rounded-inset transition-all duration-150',
                   canvasTab === tab.id
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
@@ -125,23 +125,23 @@ export function TopAppBar() {
           aria-modal="true"
           aria-labelledby="unsaved-modal-title"
         >
-          <div className="absolute inset-0 bg-[var(--color-scrim)]" aria-hidden="true" />
+          <div className="absolute inset-0 bg-scrim" aria-hidden="true" />
           <div
             ref={modalRef}
             tabIndex={-1}
             className={cn(
-              'relative z-10 w-full max-w-md rounded-2xl bg-popover p-6 shadow-elevation-3',
+              'relative z-10 w-full max-w-md rounded-sheet bg-popover p-6 shadow-xl',
               'border border-border',
               'focus:outline-none'
             )}
           >
             <div className="flex items-start justify-between mb-4">
-              <h2 id="unsaved-modal-title" className="text-lg font-medium text-foreground">
+              <h2 id="unsaved-modal-title" className="text-title-sm font-medium text-foreground">
                 Unsaved Changes
               </h2>
               <button
                 onClick={handleStay}
-                className="rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
+                className="rounded-mark p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />

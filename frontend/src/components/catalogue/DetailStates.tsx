@@ -6,9 +6,9 @@ import { EmptyState, Skeleton, buttonClasses } from '@/components/ui';
 export function DetailSkeleton() {
   return (
     <div className="flex flex-col gap-6" aria-busy="true">
-      <Skeleton className="h-9 w-72 rounded-md" />
-      <Skeleton className="h-40 rounded-lg" />
-      <Skeleton className="h-56 rounded-lg" />
+      <Skeleton className="h-9 w-72 rounded-inset" />
+      <Skeleton className="h-40 rounded-card" />
+      <Skeleton className="h-56 rounded-card" />
     </div>
   );
 }

@@ -23,7 +23,7 @@ import { useDismiss } from './use-dismiss';
 const SHEET_ID = 'mobile-menu-sheet';
 
 const barIconButtonClasses =
-  'grid size-11 place-items-center rounded-full hairline text-tertiary transition-colors duration-(--dur-quick) hover:bg-surface-hover hover:text-ink';
+  'grid size-11 place-items-center rounded-full hairline text-ink-tertiary transition-colors duration-(--dur-quick) hover:bg-surface-hover hover:text-ink';
 
 function NavSheet({
   items,
@@ -48,7 +48,7 @@ function NavSheet({
     >
       <nav aria-label="Main">
         {groupNav(items).map((group, i) => (
-          <div key={group[0]?.group ?? i} className={cn(i > 0 && 'mt-2 border-t border-line pt-2')}>
+          <div key={group[0]?.group ?? i} className={cn(i > 0 && 'mt-2 border-t border-border pt-2')}>
             {group.map((item) => {
               const Icon = item.icon;
               const active = isNavItemActive(item, pathname);
@@ -59,12 +59,12 @@ function NavSheet({
                   onClick={onClose}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'flex min-h-[46px] items-center gap-3.5 rounded-lg px-3 text-[15px] text-ink transition-colors duration-(--dur-quick) hover:bg-surface-hover',
+                    'flex min-h-[46px] items-center gap-3.5 rounded-card px-3 text-title-sm text-ink transition-colors duration-(--dur-quick) hover:bg-surface-hover',
                     active && 'bg-surface-selected font-medium'
                   )}
                 >
                   <Icon
-                    className={cn('size-5 shrink-0', active ? 'text-accent' : 'text-tertiary')}
+                    className={cn('size-5 shrink-0', active ? 'text-primary' : 'text-ink-tertiary')}
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />

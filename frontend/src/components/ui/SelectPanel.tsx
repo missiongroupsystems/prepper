@@ -57,19 +57,19 @@ export function SelectPanel({
         // place in the viewport when it opens. A sheet is pinned to the bottom edge instead.
         style={asSheet || !placement ? undefined : placement}
         className={cn(
-          'fixed z-60 flex flex-col overflow-hidden bg-popover shadow-pop',
+          'fixed z-60 flex flex-col overflow-hidden bg-popover shadow-[var(--shadow-popover)]',
           asSheet
-            ? 'animate-sheet-up inset-x-0 bottom-0 max-h-[75dvh] rounded-t-xl pb-[env(safe-area-inset-bottom)]'
-            : 'animate-pop-in rounded-xl hairline'
+            ? 'animate-sheet-up inset-x-0 bottom-0 max-h-[75dvh] rounded-t-sheet pb-[env(safe-area-inset-bottom)]'
+            : 'animate-pop-in rounded-card border'
         )}
       >
-        {asSheet && <span aria-hidden="true" className="mx-auto mt-2 mb-1 h-1 w-9 shrink-0 rounded-full bg-track" />}
+        {asSheet && <span aria-hidden="true" className="mx-auto mt-2 mb-1 h-1 w-9 shrink-0 rounded-full bg-control-off" />}
         {showSearch && (
-          <div className="shrink-0 border-b border-line p-2">
+          <div className="shrink-0 border-b border-border p-2">
             <label className="relative block">
               <span className="sr-only">{searchPlaceholder}</span>
               <Search
-                className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-tertiary"
+                className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-ink-tertiary"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -87,9 +87,8 @@ export function SelectPanel({
                   }
                 }}
                 className={cn(
-                  'h-9 w-full rounded-md border border-input bg-surface-sunken pr-8 pl-8 text-sm text-ink max-sm:h-11 max-sm:text-base',
-                  'transition-[border-color] duration-(--dur-quick) placeholder:text-placeholder hover:border-ink',
-                  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+                  'h-9 w-full rounded-control border border-transparent bg-surface-hover pr-8 pl-8 text-sm text-ink transition-colors focus:bg-surface-selected focus-visible:outline-none focus-visible:border-[hsl(var(--ink)/0.24)] max-sm:h-11 max-sm:text-base',
+                  'duration-(--dur-quick) placeholder:text-ink-tertiary hover:bg-surface-selected'
                 )}
               />
               {query && (
@@ -100,7 +99,7 @@ export function SelectPanel({
                     setQuery('');
                     searchRef.current?.focus();
                   }}
-                  className="absolute top-1/2 right-1.5 grid size-6 -translate-y-1/2 place-items-center rounded-sm text-tertiary hover:bg-surface-hover hover:text-ink"
+                  className="absolute top-1/2 right-1.5 grid size-6 -translate-y-1/2 place-items-center rounded-item text-ink-tertiary hover:bg-surface-hover hover:text-ink"
                 >
                   <X className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
                 </button>
@@ -122,7 +121,7 @@ export function SelectPanel({
             const isSelected = o.value === current;
             return (
               <Fragment key={`${o.group ?? ''}:${o.value}`}>
-                {heading && <p className="px-2.5 pt-2 pb-1 text-xs text-tertiary first:pt-1">{heading}</p>}
+                {heading && <p className="px-2.5 pt-2 pb-1 text-xs text-ink-tertiary first:pt-1">{heading}</p>}
                 <button
                   type="button"
                   role="option"
@@ -133,25 +132,25 @@ export function SelectPanel({
                   aria-disabled={o.disabled || undefined}
                   onClick={() => choose(o)}
                   className={cn(
-                    'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-ink outline-none',
+                    'flex w-full items-center gap-2.5 rounded-inset px-2.5 py-2 text-left text-sm text-ink outline-none',
                     asSheet && 'min-h-11 text-base',
                     'transition-colors duration-(--dur-quick) hover:bg-surface-hover focus-visible:bg-surface-hover',
                     isSelected && 'bg-surface-selected font-medium hover:bg-surface-selected',
                     o.value === '' && 'text-muted-foreground',
-                    o.disabled && 'cursor-not-allowed text-disabled hover:bg-transparent'
+                    o.disabled && 'cursor-not-allowed text-ink-tertiary hover:bg-transparent'
                   )}
                 >
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate">{o.label}</span>
-                    {o.description && <span className="text-xs font-normal text-tertiary">{o.description}</span>}
+                    {o.description && <span className="text-xs font-normal text-ink-tertiary">{o.description}</span>}
                   </span>
-                  {isSelected && <Check className="size-4 shrink-0 text-accent" strokeWidth={1.5} aria-hidden="true" />}
+                  {isSelected && <Check className="size-4 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />}
                 </button>
               </Fragment>
             );
           })}
           {visible.length === 0 && (
-            <p className="px-2.5 py-3 text-sm text-tertiary">Nothing matches “{query.trim()}”.</p>
+            <p className="px-2.5 py-3 text-sm text-ink-tertiary">Nothing matches “{query.trim()}”.</p>
           )}
         </div>
       </div>

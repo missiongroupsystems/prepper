@@ -32,7 +32,7 @@ function StarRating({ rating }: { rating: number }) {
           key={i}
           strokeWidth={1.5}
           aria-hidden="true"
-          className={cn('size-3.5', i < rating ? 'fill-accent text-accent' : 'text-placeholder')}
+          className={cn('size-3.5', i < rating ? 'fill-primary text-primary' : 'text-ink-tertiary')}
         />
       ))}
     </span>
@@ -81,7 +81,7 @@ export function OverviewTasting({ recipe, canSummarize }: { recipe: Recipe; canS
 
   return (
     <OverviewSection title="Tasting history">
-      <div className="flex flex-col gap-3 rounded-lg bg-surface-sunken p-4">
+      <div className="flex flex-col gap-3 rounded-card bg-surface-sunken p-4">
         <div className="flex items-center justify-between gap-2">
           <p className="text-sm font-medium text-ink">Feedback summary</p>
           {canSummarize && (
@@ -94,9 +94,9 @@ export function OverviewTasting({ recipe, canSummarize }: { recipe: Recipe; canS
         {isSummarizing ? (
           SUMMARY_SKELETON_WIDTHS.map((width) => <Skeleton key={width} className={cn('h-4', width)} />)
         ) : summarizeError ? (
-          <p className="text-sm text-danger">The summary could not be generated. Try again.</p>
+          <p className="text-sm text-error">The summary could not be generated. Try again.</p>
         ) : (
-          <p className={cn('text-sm leading-relaxed', recipe.summary_feedback ? 'text-ink' : 'text-tertiary')}>
+          <p className={cn('text-sm leading-relaxed', recipe.summary_feedback ? 'text-ink' : 'text-ink-tertiary')}>
             {recipe.summary_feedback || 'No summary yet'}
           </p>
         )}
@@ -106,7 +106,7 @@ export function OverviewTasting({ recipe, canSummarize }: { recipe: Recipe; canS
         variant="ghost"
         onClick={() => setIsNotesOpen((open) => !open)}
         aria-expanded={isNotesOpen}
-        className="justify-between rounded-lg px-3"
+        className="justify-between rounded-card px-3"
       >
         <span>Tasting notes ({notes.length})</span>
         <ChevronDown
@@ -122,9 +122,9 @@ export function OverviewTasting({ recipe, canSummarize }: { recipe: Recipe; canS
             const decision = note.decision ? DECISIONS[note.decision] : null;
             const Icon = decision?.icon;
             return (
-              <li key={note.id} className="flex flex-col gap-1.5 rounded-lg bg-surface-sunken p-3">
+              <li key={note.id} className="flex flex-col gap-1.5 rounded-card bg-surface-sunken p-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link href={`/tastings/${note.session_id}`} className="text-sm font-medium text-ink hover:text-accent">
+                  <Link href={`/tastings/${note.session_id}`} className="text-sm font-medium text-ink hover:text-primary">
                     {note.session_name}
                   </Link>
                   {decision && Icon && (

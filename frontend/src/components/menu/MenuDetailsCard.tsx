@@ -41,9 +41,9 @@ export function MenuDetailsCard({
       <Switch checked={draft.is_published} onCheckedChange={onPublished} label="Published" />
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1.5 text-[13px] leading-5 font-medium text-muted-foreground">Outlets</legend>
+        <legend className="mb-1.5 text-meta leading-5 font-medium text-muted-foreground">Outlets</legend>
         {isLoading ? (
-          <Skeleton className="h-16 rounded-md" />
+          <Skeleton className="h-16 rounded-inset" />
         ) : (
           <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
             {outlets.map((outlet) => (

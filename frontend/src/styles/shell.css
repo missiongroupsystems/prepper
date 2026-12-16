@@ -6,14 +6,14 @@
  * borrows the Tier-2 status purple, as in Workforce.
  */
 :root {
-  --env-staging: var(--warning);
-  --env-staging-bg: var(--warning-subtle);
+  --env-staging: hsl(var(--warning));
+  --env-staging-bg: hsl(var(--warning-tint));
   --env-preview: var(--status-alt);
   --env-preview-bg: var(--status-alt-bg);
-  --env-local: var(--text-secondary);
-  --env-local-bg: var(--surface-sunken);
-  --env-unset: var(--danger);
-  --env-unset-bg: var(--danger-subtle);
+  --env-local: hsl(var(--ink-secondary));
+  --env-local-bg: hsl(var(--surface-sunken));
+  --env-unset: hsl(var(--error));
+  --env-unset-bg: hsl(var(--error-tint));
 }
 
 @theme inline {
@@ -36,7 +36,7 @@
  */
 .app-rail {
   width: var(--shell-rail);
-  transition: width var(--dur-base) var(--ease-out-soft);
+  transition: width var(--dur-base) var(--ease-settle);
 }
 
 .rail-logo-mark,
@@ -53,7 +53,7 @@ html[data-sidebar='collapsed'] .app-rail {
   & .rail-collapsed-only {
     display: inline;
   }
-  /* The 24px mark, centred in the 64px rail. */
+  /* The 28px mark, centred in the 56px rail. */
   & .rail-logo {
     justify-content: center;
     padding-inline: 0;
@@ -65,7 +65,11 @@ html[data-sidebar='collapsed'] .app-rail {
   & .rail-eyebrow {
     margin: 0.625rem 0.5rem;
     padding: 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid hsl(var(--border));
+  }
+  /* The foot stacks: the avatar above the expand button. */
+  & .rail-foot {
+    flex-direction: column;
   }
   /* The account chip shrinks to its avatar; its accessible name still says whose it is. */
   & .rail-chip {
@@ -73,7 +77,7 @@ html[data-sidebar='collapsed'] .app-rail {
     padding: 3px;
     border-color: transparent;
   }
-  /* A scrollbar would eat most of a 64px column: the nav still scrolls, it just draws no bar. */
+  /* A scrollbar would eat most of a 56px column: the nav still scrolls, it just draws no bar. */
   & nav {
     scrollbar-width: none;
   }
@@ -91,16 +95,51 @@ html[data-sidebar='collapsed'] .app-rail [data-tip]:is(:hover, :focus-visible)::
   left: calc(var(--shell-rail-narrow) + 0.5rem);
   z-index: 40;
   padding: 0.3125rem 0.625rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--popover);
-  color: var(--popover-foreground);
-  box-shadow: var(--shadow-pop);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-item);
+  background: hsl(var(--popover));
+  color: hsl(var(--popover-foreground));
+  box-shadow: var(--shadow-popover);
   font-size: 13px;
   font-weight: 400;
   line-height: 1.25;
   white-space: nowrap;
   pointer-events: none;
+}
+
+/*
+ * ── Page frame (components/app/Page.tsx) ───────────────────────────────────────────────────
+ * Sourcing's gutters (16 / 24 / 32px). The page head (SectionHeader, `data-page-head`) is
+ * sticky and full bleed like Sourcing's; everything else keeps Recipes' 1080px measure, centred.
+ * The head's side padding grows with the screen so its title lines up with the measured content
+ * below it: max(gutter, (frame width − measure) / 2), where the frame width is the head's
+ * containing block plus both gutters. A `wide` page has no measure, so the gutter wins.
+ */
+.page-frame {
+  --page-gutter: 1rem;
+  --page-measure: var(--content-max);
+}
+.page-frame[data-wide] {
+  --page-measure: 100000px;
+}
+@media (min-width: 48rem) {
+  .page-frame {
+    --page-gutter: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .page-frame {
+    --page-gutter: 2rem;
+  }
+}
+.page-frame > :not([data-page-head]) {
+  width: 100%;
+  max-width: var(--page-measure);
+  margin-inline: auto;
+}
+.page-frame > [data-page-head] {
+  margin-inline: calc(var(--page-gutter) * -1);
+  padding-inline: max(var(--page-gutter), calc((100% + 2 * var(--page-gutter) - var(--page-measure)) / 2));
 }
 
 @media (prefers-reduced-motion: reduce) {

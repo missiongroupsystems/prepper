@@ -18,7 +18,7 @@ export function Pagination({ pageNumber, totalPages, totalCount, currentPageSize
   const end = Math.min(start + currentPageSize - 1, totalCount);
 
   return (
-    <nav aria-label="Pagination" className="flex items-center justify-between border-t border-line px-2 py-3 text-sm">
+    <nav aria-label="Pagination" className="flex items-center justify-between border-t border-border px-2 py-3 text-sm">
       <span className="text-muted-foreground tabular-nums">
         {start}–{end} of {totalCount}
       </span>

@@ -44,7 +44,7 @@ export function AddDishInput({
   return (
     <div className="relative">
       <Plus
-        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-tertiary"
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-tertiary"
         strokeWidth={1.5}
         aria-hidden="true"
       />
@@ -74,7 +74,7 @@ export function AddDishInput({
       {showSuggestions && suggestions.length > 0 && (
         <div className={popoverClasses}>
           <button type="button" onMouseDown={() => addDish(newDishName)} className={popoverOptionClasses}>
-            <Plus className="size-3.5 text-tertiary" strokeWidth={1.5} aria-hidden="true" />
+            <Plus className="size-3.5 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
             Add as new dish: <span className="font-medium">&ldquo;{newDishName.trim()}&rdquo;</span>
           </button>
           {suggestions.slice(0, DISH_SUGGESTION_LIMIT).map((r) => (

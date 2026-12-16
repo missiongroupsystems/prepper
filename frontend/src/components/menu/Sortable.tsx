@@ -41,7 +41,7 @@ export function DragHandle({ label, ...props }: HandleProps & { label: string })
       type="button"
       aria-label={label}
       className={cn(
-        'grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-md text-tertiary max-sm:size-11',
+        'grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-inset text-ink-tertiary max-sm:size-11',
         'hover:bg-surface-hover hover:text-ink active:cursor-grabbing',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
       )}

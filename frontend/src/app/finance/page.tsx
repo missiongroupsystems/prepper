@@ -43,7 +43,7 @@ export default function FinancePage() {
         }
       />
 
-      <div role="status" className="flex gap-3 rounded-lg bg-warning-subtle p-4 text-warning">
+      <div role="status" className="flex gap-3 rounded-card bg-warning-tint p-4 text-warning">
         <Building2 className="mt-0.5 size-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
         <div>
           <p className="font-medium">Atlas integration required</p>
@@ -57,14 +57,14 @@ export default function FinancePage() {
         {SUMMARY.map((figure) => (
           <Card key={figure.label} className="flex flex-col gap-1">
             <dt className="text-sm text-muted-foreground">{figure.label}</dt>
-            <dd className="text-[30px] leading-tight font-medium tabular-nums text-tertiary">{figure.value}</dd>
-            <dd className="text-xs text-tertiary">vs last month</dd>
+            <dd className="text-page leading-tight font-medium tabular-nums text-ink-tertiary">{figure.value}</dd>
+            <dd className="text-xs text-ink-tertiary">vs last month</dd>
           </Card>
         ))}
       </dl>
 
       <section className="flex flex-col gap-3" aria-labelledby="sales-by-recipe">
-        <h2 id="sales-by-recipe" className="text-base font-medium text-ink">
+        <h2 id="sales-by-recipe" className="text-title-sm font-medium text-ink">
           Sales and COGS by recipe
         </h2>
         <Table framed aria-labelledby="sales-by-recipe">
@@ -86,7 +86,7 @@ export default function FinancePage() {
 
       <section className="flex flex-col gap-3" aria-labelledby="margin-bandwidth">
         <div className="flex flex-col gap-1">
-          <h2 id="margin-bandwidth" className="text-base font-medium text-ink">
+          <h2 id="margin-bandwidth" className="text-title-sm font-medium text-ink">
             Margin bandwidth
           </h2>
           <p className="text-sm text-muted-foreground">

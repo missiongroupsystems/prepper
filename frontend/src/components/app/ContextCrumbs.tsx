@@ -22,11 +22,11 @@ export function ContextCrumbs({ items }: { items: readonly NavItem[] }) {
         <>
           <Link
             href={section.href}
-            className="truncate rounded-sm px-1.5 text-sm text-muted-foreground transition-colors duration-(--dur-quick) hover:text-ink"
+            className="truncate rounded-item px-1.5 text-sm text-muted-foreground transition-colors duration-(--dur-quick) hover:text-ink"
           >
             {sectionLabel}
           </Link>
-          <Slash className="size-3.5 shrink-0 -rotate-12 text-hairline-strong" strokeWidth={1.5} aria-hidden="true" />
+          <Slash className="size-3.5 shrink-0 -rotate-12 text-border-strong" strokeWidth={1.5} aria-hidden="true" />
           <span aria-current="page" className="truncate px-1.5 text-sm font-medium text-ink">
             {leaf}
           </span>

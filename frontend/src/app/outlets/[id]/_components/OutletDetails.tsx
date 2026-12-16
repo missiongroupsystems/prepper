@@ -57,7 +57,7 @@ export function OutletDetails({ outlet, allOutlets, onUpdate }: OutletDetailsPro
         </DetailField>
         <DetailField label="Parent outlet">
           {outlet.outlet_type === 'brand' ? (
-            <span className="text-tertiary">Brands sit at the top; only locations have a parent.</span>
+            <span className="text-ink-tertiary">Brands sit at the top; only locations have a parent.</span>
           ) : (
             <Select
               aria-label="Parent outlet"

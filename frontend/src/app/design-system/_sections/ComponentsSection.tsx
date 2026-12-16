@@ -50,7 +50,7 @@ export function ComponentsSection() {
           <div className="space-y-3">
             {VARIANTS.map((variant) => (
               <div key={variant} className="flex flex-wrap items-center gap-3">
-                <span className="w-20 text-xs text-tertiary">{variant}</span>
+                <span className="w-20 text-xs text-ink-tertiary">{variant}</span>
                 {SIZES.map((size) => (
                   <Button key={size} variant={variant} size={size}>
                     {size === 'sm' ? 'Small' : size === 'md' ? 'Medium' : 'Large'}
@@ -190,7 +190,7 @@ export function ComponentsSection() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <BrandLogo variant="mark" className="size-5 text-accent" />
+                <BrandLogo variant="mark" className="size-5 text-primary" />
                 <CardTitle>Beef bourguignon</CardTitle>
               </div>
               <Badge variant="settled">Approved</Badge>
@@ -206,7 +206,7 @@ export function ComponentsSection() {
 
       <Section title="Page components">
         <Subsection title="Page header">
-          <div className="rounded-lg bg-card p-4 hairline">
+          <div className="rounded-card bg-card p-4 hairline">
             <PageHeader title="Ingredients library" description="Manage your ingredient database and costs">
               <Button>
                 <Plus {...ICON} />
@@ -216,7 +216,7 @@ export function ComponentsSection() {
           </div>
         </Subsection>
         <Subsection title="Group section">
-          <div className="rounded-lg bg-card p-4 hairline">
+          <div className="rounded-card bg-card p-4 hairline">
             <GroupSection title="Active ingredients" count={3}>
               <Card>Butter</Card>
               <Card>Flour</Card>

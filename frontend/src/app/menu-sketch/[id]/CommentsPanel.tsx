@@ -65,13 +65,13 @@ export function CommentsPanel({ sections, itemsBySection, commentsByItemId }: Co
     <div className="flex h-full flex-col border-l border-border bg-card">
       {/* Header */}
       <div className="shrink-0 border-b border-border px-4 py-3 space-y-2">
-        <h3 className="text-sm font-medium text-foreground">Comments</h3>
+        <h3 className="text-title-sm font-medium text-foreground">Comments</h3>
         <label className="flex cursor-pointer items-center gap-2">
           <input
             type="checkbox"
             checked={showResolved}
             onChange={(e) => setShowResolved(e.target.checked)}
-            className="h-3.5 w-3.5 rounded border-border accent-primary"
+            className="h-3.5 w-3.5 rounded-mark border-border accent-primary"
           />
           <span className="text-xs text-muted-foreground">Show resolved</span>
         </label>
@@ -98,7 +98,7 @@ export function CommentsPanel({ sections, itemsBySection, commentsByItemId }: Co
               {visible.map((comment) => (
                 <div
                   key={comment.id}
-                  className={`rounded-md border border-border bg-background p-2 space-y-1.5 ${
+                  className={`rounded-inset border border-border bg-background p-2 space-y-1.5 ${
                     comment.resolved ? 'opacity-50' : ''
                   }`}
                 >
@@ -107,7 +107,7 @@ export function CommentsPanel({ sections, itemsBySection, commentsByItemId }: Co
                       <textarea
                         autoFocus
                         rows={2}
-                        className="w-full resize-none rounded border border-border bg-muted px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                        className="w-full resize-none rounded-mark border border-border bg-muted px-2 py-1 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
                         value={editText}
                         onChange={(e) => setEditText(e.target.value)}
                         onKeyDown={(e) => {
@@ -121,13 +121,13 @@ export function CommentsPanel({ sections, itemsBySection, commentsByItemId }: Co
                       <div className="flex justify-end gap-1">
                         <button
                           onClick={() => setEditingId(null)}
-                          className="rounded border border-border px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground"
+                          className="rounded-mark border border-border px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground"
                         >
                           Cancel
                         </button>
                         <button
                           onClick={() => saveEdit(comment.id)}
-                          className="rounded bg-primary px-2 py-0.5 text-xs text-primary-foreground"
+                          className="rounded-mark bg-primary px-2 py-0.5 text-xs text-primary-foreground"
                         >
                           Save
                         </button>
@@ -137,31 +137,31 @@ export function CommentsPanel({ sections, itemsBySection, commentsByItemId }: Co
                     <>
                       <p className="text-xs leading-relaxed text-foreground">{comment.text}</p>
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-label text-muted-foreground">
                           {formatTimestamp(comment.created_at)}
                         </span>
                         {comment.resolved ? (
-                          <span className="text-[10px] italic text-muted-foreground">resolved</span>
+                          <span className="text-label italic text-muted-foreground">resolved</span>
                         ) : (
                           <div className="flex items-center gap-0.5">
                             <button
                               title="Edit"
                               onClick={() => { setEditingId(comment.id); setEditText(comment.text); }}
-                              className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+                              className="rounded-mark p-0.5 text-muted-foreground hover:text-foreground"
                             >
                               <Pencil className="h-3 w-3" />
                             </button>
                             <button
                               title="Resolve"
                               onClick={() => resolveComment.mutate(comment.id)}
-                              className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+                              className="rounded-mark p-0.5 text-muted-foreground hover:text-foreground"
                             >
                               <Check className="h-3 w-3" />
                             </button>
                             <button
                               title="Delete"
                               onClick={() => setDeletingId(comment.id)}
-                              className="rounded p-0.5 text-muted-foreground hover:text-destructive"
+                              className="rounded-mark p-0.5 text-muted-foreground hover:text-destructive"
                             >
                               <Trash2 className="h-3 w-3" />
                             </button>
@@ -188,13 +188,13 @@ export function CommentsPanel({ sections, itemsBySection, commentsByItemId }: Co
                       addComment(item.id);
                     }
                   }}
-                  className="w-full resize-none rounded-md border border-border bg-muted px-2 py-1.5 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+                  className="w-full resize-none rounded-inset border border-border bg-muted px-2 py-1.5 pr-8 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-ring"
                 />
                 <button
                   type="button"
                   title="Send"
                   onClick={() => addComment(item.id)}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:text-foreground"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-mark p-0.5 text-muted-foreground hover:text-foreground"
                 >
                   <SendHorizonal className="h-3 w-3" />
                 </button>

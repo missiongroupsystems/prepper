@@ -2,7 +2,7 @@
  * Navigation model for the app shell — the rail, the phone menu sheet and the top bar's
  * crumbs all read from here, so a destination is declared once.
  *
- * Grouped under Workforce's uppercase section eyebrows (styleguide §7.3). Groups must be
+ * Grouped under sentence-case section names, as Mission Sourcing's sidebar. Groups must be
  * contiguous. Hiding an item here is presentation only: pages and the API enforce access.
  */
 import {

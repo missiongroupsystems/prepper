@@ -103,7 +103,7 @@ export default function NewTastingSessionPage() {
       </div>
 
       {dishCount > 0 && (
-        <div className="flex items-center gap-2 rounded-lg bg-info-subtle px-4 py-3 text-sm text-ink">
+        <div className="flex items-center gap-2 rounded-card bg-info-tint px-4 py-3 text-sm text-ink">
           <FlaskConical className="size-4 shrink-0 text-info" strokeWidth={1.5} aria-hidden="true" />
           <span>
             <span className="font-medium tabular-nums">

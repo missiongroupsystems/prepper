@@ -49,7 +49,7 @@ export function RecipeCategoryFilterButtons({
           type="button"
           onClick={() => setShowAll((prev) => !prev)}
           aria-expanded={showAll}
-          className="rounded-full px-2 py-1 text-[13px] text-muted-foreground underline underline-offset-2 hover:text-ink max-sm:min-h-10"
+          className="rounded-full px-2 py-1 text-meta text-muted-foreground underline underline-offset-2 hover:text-ink max-sm:min-h-10"
         >
           {showAll ? 'Show fewer' : `${hiddenCount} more`}
         </button>

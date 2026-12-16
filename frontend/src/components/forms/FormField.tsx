@@ -42,7 +42,7 @@ export function FormField({
     <div className={cn('flex min-w-0 flex-col gap-1.5', className)}>
       <Label htmlFor={id}>
         {label}
-        {optional && <span className="font-normal text-tertiary"> (optional)</span>}
+        {optional && <span className="font-normal text-ink-tertiary"> (optional)</span>}
       </Label>
       {children}
       {hint && <FieldHint id={hintId(id)}>{hint}</FieldHint>}
@@ -67,11 +67,11 @@ export function FormSection({
   children: ReactNode;
 }) {
   return (
-    <section className={cn('flex flex-col gap-4 [&+&]:border-t [&+&]:border-line [&+&]:pt-6', className)}>
+    <section className={cn('flex flex-col gap-4 [&+&]:border-t [&+&]:border-border [&+&]:pt-6', className)}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h3 className="text-sm font-medium text-ink">{title}</h3>
-          {description && <p className="text-sm text-tertiary">{description}</p>}
+          <h3 className="text-title-sm font-medium text-ink">{title}</h3>
+          {description && <p className="text-sm text-ink-tertiary">{description}</p>}
         </div>
         {actions}
       </div>

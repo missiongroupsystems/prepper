@@ -19,7 +19,7 @@ import {
 import type { StagedIngredient } from './types';
 
 /** The card frame both staged cards share: hairline, no shadow, lifted while expanded. */
-export const stagedCardClasses = 'overflow-hidden rounded-lg bg-card hairline transition-colors hover:border-input';
+export const stagedCardClasses = 'overflow-hidden rounded-card bg-card hairline transition-colors hover:border-input';
 
 export function StagedIngredientCard({
   staged,
@@ -60,7 +60,7 @@ export function StagedIngredientCard({
       className={stagedCardClasses}
     >
       <div className="flex h-20 items-center justify-center bg-muted">
-        <ImagePlus className="size-7 text-placeholder" strokeWidth={1.5} aria-hidden="true" />
+        <ImagePlus className="size-7 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
       </div>
 
       <div className="flex items-start gap-1.5 px-3 pt-3">
@@ -68,13 +68,13 @@ export function StagedIngredientCard({
           {...listeners}
           {...attributes}
           aria-label={`Drag ${name}`}
-          className="mt-0.5 cursor-grab touch-none text-tertiary hover:text-ink"
+          className="mt-0.5 cursor-grab touch-none text-ink-tertiary hover:text-ink"
         >
           <GripVertical className="size-5" strokeWidth={1.5} aria-hidden="true" />
         </button>
         <div className="min-w-0 flex-1">
           <DisplayName name={staged.ingredient.name} className="text-sm font-medium text-ink" />
-          <span className="text-xs text-tertiary">Ingredient</span>
+          <span className="text-xs text-ink-tertiary">Ingredient</span>
         </div>
         <RowActions itemName={name} onRemove={onRemove} />
       </div>
@@ -145,7 +145,7 @@ export function StagedIngredientCard({
                     ))}
                   </ul>
                 ) : (
-                  <p className="mt-1 text-tertiary">No suppliers</p>
+                  <p className="mt-1 text-ink-tertiary">No suppliers</p>
                 )}
               </dd>
             </div>

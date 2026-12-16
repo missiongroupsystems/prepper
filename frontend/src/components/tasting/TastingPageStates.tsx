@@ -11,7 +11,7 @@ export function BackLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="-ml-1 inline-flex min-h-9 items-center gap-1.5 self-start rounded-md px-1 text-sm text-muted-foreground transition-colors hover:text-ink max-sm:min-h-11"
+      className="-ml-1 inline-flex min-h-9 items-center gap-1.5 self-start rounded-inset px-1 text-sm text-muted-foreground transition-colors hover:text-ink max-sm:min-h-11"
     >
       <ArrowLeft className="size-4" strokeWidth={1.5} aria-hidden="true" />
       {label}
@@ -25,8 +25,8 @@ export function TastingPageSkeleton() {
       <div role="status" aria-label="Loading" className="flex flex-col gap-6">
         <Skeleton className="h-4 w-28" />
         <Skeleton className="h-8 w-72" />
-        <Skeleton className="h-36 rounded-lg" />
-        <Skeleton className="h-48 rounded-lg" />
+        <Skeleton className="h-36 rounded-card" />
+        <Skeleton className="h-48 rounded-card" />
       </div>
     </Page>
   );

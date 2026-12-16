@@ -50,7 +50,7 @@ export default function RecipeTastingPage() {
           <Fact label="Allergens">
             <span className="flex flex-wrap gap-1.5">
               {allergens.map((allergen) => (
-                <Badge key={allergen.id} variant="warning" className="text-[13px]">
+                <Badge key={allergen.id} variant="warning" className="text-meta">
                   {allergen.name}
                 </Badge>
               ))}

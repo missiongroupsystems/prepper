@@ -109,7 +109,7 @@ export function IngredientSuppliers({ ingredient, links }: { ingredient: Ingredi
   return (
     <section className="flex flex-col gap-3" aria-labelledby="ingredient-suppliers">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="ingredient-suppliers" className="text-lg">
+        <h2 id="ingredient-suppliers" className="text-title-sm">
           Suppliers
         </h2>
         <Button variant="secondary" onClick={() => setPanelOpen(true)}>

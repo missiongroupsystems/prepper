@@ -33,7 +33,7 @@ import type { Outlet, Recipe } from '@/types';
 
 const RndVersionTree = dynamic(() => import('@/components/rnd/RndVersionTree').then((m) => m.RndVersionTree), {
   ssr: false,
-  loading: () => <Skeleton className="m-8 h-28 w-64 rounded-lg" />,
+  loading: () => <Skeleton className="m-8 h-28 w-64 rounded-card" />,
 });
 
 const LOOKUP_PAGE_SIZE = 30;
@@ -70,7 +70,7 @@ function RndRecipeHead({
         description={
           <span className="flex flex-wrap items-center gap-1.5">
             <RecipeStatusBadge status={recipe.status} />
-            {isOwner && <Badge variant="info" className="text-[13px]">Yours</Badge>}
+            {isOwner && <Badge variant="info" className="text-meta">Yours</Badge>}
           </span>
         }
         actions={
@@ -132,9 +132,9 @@ export default function RndRecipePage({ params }: RndRecipePageProps) {
           <div role="status" aria-label="Loading" className="flex flex-col gap-6">
             <Skeleton className="h-8 w-72" />
             <Skeleton className="h-9 w-64" />
-            <Skeleton className="h-36 rounded-lg" />
-            <Skeleton className="h-14 rounded-lg" />
-            <Skeleton className="h-14 rounded-lg" />
+            <Skeleton className="h-36 rounded-card" />
+            <Skeleton className="h-14 rounded-card" />
+            <Skeleton className="h-14 rounded-card" />
           </div>
         )}
       </Page>

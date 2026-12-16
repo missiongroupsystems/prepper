@@ -11,7 +11,7 @@ const STATUS_TEXT: Record<SaveStatus, string> = {
 
 export function SaveIndicator({ status, blocker }: { status: SaveStatus; blocker: string | null }) {
   return (
-    <span role="status" aria-live="polite" className={status === 'error' ? 'text-danger' : undefined}>
+    <span role="status" aria-live="polite" className={status === 'error' ? 'text-error' : undefined}>
       {blocker ?? STATUS_TEXT[status]}
     </span>
   );

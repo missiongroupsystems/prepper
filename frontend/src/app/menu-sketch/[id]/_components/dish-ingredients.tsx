@@ -43,7 +43,7 @@ export function IngredientChips({
             <button
               type="button"
               onClick={() => removeIngredient.mutate({ recipeId: item.recipe_id!, ingredientId: ri.id })}
-              className="inline-flex size-4 items-center justify-center rounded-full text-tertiary hover:bg-surface-hover hover:text-danger"
+              className="inline-flex size-4 items-center justify-center rounded-full text-ink-tertiary hover:bg-surface-hover hover:text-error"
               aria-label={`Remove ${name}`}
               title="Remove ingredient"
             >
@@ -151,7 +151,7 @@ export function IngredientSearchInput({
   return (
     <div className={cn('relative', className)}>
       <Plus
-        className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-tertiary"
+        className="pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2 text-ink-tertiary"
         strokeWidth={1.5}
         aria-hidden="true"
       />
@@ -183,8 +183,8 @@ export function IngredientSearchInput({
         }}
         placeholder="Add ingredient"
         className={cn(
-          'h-8 w-full rounded-md border border-transparent bg-transparent pr-2 pl-7 text-[13px] text-ink max-sm:h-11 max-sm:text-base',
-          'placeholder:text-placeholder transition-[border-color,background-color] duration-(--dur-quick)',
+          'h-8 w-full rounded-inset border border-transparent bg-transparent pr-2 pl-7 text-meta text-ink max-sm:h-11 max-sm:text-base',
+          'placeholder:text-ink-tertiary transition-[border-color,background-color] duration-(--dur-quick)',
           'hover:border-input focus:border-input focus:bg-surface-sunken',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
         )}
@@ -217,7 +217,7 @@ export function IngredientSearchInput({
             <button
               type="button"
               onMouseDown={() => handleCreateAndAdd(searchTerm)}
-              className={cn(popoverOptionClasses, 'text-accent')}
+              className={cn(popoverOptionClasses, 'text-primary')}
             >
               <Plus className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
               Create &ldquo;{searchTerm}&rdquo;

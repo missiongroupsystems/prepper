@@ -21,12 +21,12 @@ export function KanbanColumn({ icon: Icon, title, count, isEmpty, emptyTitle, em
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-4">
-      <header className="flex items-center gap-2 border-b border-line pb-3">
+      <header className="flex items-center gap-2 border-b border-border pb-3">
         <Icon className="size-5 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
-        <h2 id={headingId} className="text-base font-medium text-ink">
+        <h2 id={headingId} className="text-title-sm font-medium text-ink">
           {title}
         </h2>
-        {count !== undefined && <Badge className="ml-auto text-[13px] tabular-nums">{count}</Badge>}
+        {count !== undefined && <Badge className="ml-auto text-meta tabular-nums">{count}</Badge>}
       </header>
       {isEmpty ? (
         <EmptyState icon={Icon} title={emptyTitle} description={emptyDescription} className="p-8" />

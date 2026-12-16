@@ -117,10 +117,10 @@ export default function LoginPage() {
         </PendingButton>
       </form>
 
-      <div className="flex items-center gap-3 text-sm text-tertiary">
-        <span className="h-px flex-1 bg-line" aria-hidden="true" />
+      <div className="flex items-center gap-3 text-sm text-ink-tertiary">
+        <span className="h-px flex-1 bg-border" aria-hidden="true" />
         Or continue with
-        <span className="h-px flex-1 bg-line" aria-hidden="true" />
+        <span className="h-px flex-1 bg-border" aria-hidden="true" />
       </div>
 
       <Button

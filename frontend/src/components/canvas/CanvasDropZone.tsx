@@ -70,8 +70,8 @@ export function CanvasDropZone({
       ref={setNodeRef}
       data-testid="canvas-drop-zone"
       className={cn(
-        'min-h-full rounded-lg border border-dashed transition-colors duration-(--dur-base)',
-        isOver ? 'border-accent bg-surface-selected' : 'border-input',
+        'min-h-full rounded-card border border-dashed transition-colors duration-(--dur-base)',
+        isOver ? 'border-primary bg-surface-selected' : 'border-input',
         viewMode === 'table' && hasItems ? 'p-0' : 'p-4 sm:p-5'
       )}
     >

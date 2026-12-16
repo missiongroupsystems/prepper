@@ -55,7 +55,7 @@ export function RndRecipeCard({ recipe, isOwned, onFork, isForking }: RndRecipeC
           {/* Stretched link: the whole card body opens the dish; Fork sits above it. */}
           <Link
             href={`/rnd/r/${recipe.id}`}
-            className="text-base font-medium text-ink after:absolute after:inset-0 after:rounded-lg hover:underline"
+            className="text-base font-medium text-ink after:absolute after:inset-0 after:rounded-card hover:underline"
           >
             {formatDisplayName(recipe.name)}
           </Link>
@@ -68,7 +68,7 @@ export function RndRecipeCard({ recipe, isOwned, onFork, isForking }: RndRecipeC
 
       <div className="flex flex-wrap items-center gap-2 px-5">
         <RecipeStatusBadge status={recipe.status} />
-        {isOwned && <Badge variant="info" className="text-[13px]">Yours</Badge>}
+        {isOwned && <Badge variant="info" className="text-meta">Yours</Badge>}
       </div>
 
       <div className="flex items-center justify-between gap-3 px-5">
@@ -79,14 +79,14 @@ export function RndRecipeCard({ recipe, isOwned, onFork, isForking }: RndRecipeC
         </Button>
       </div>
 
-      <div className="relative z-10 border-t border-line">
+      <div className="relative z-10 border-t border-border">
         <button
           type="button"
           onClick={handleToggle}
           disabled={isPending}
           aria-expanded={isExpanded && !!summary}
           aria-controls={summaryId}
-          className="flex min-h-11 w-full items-center justify-between rounded-b-lg px-5 text-sm text-muted-foreground transition-colors hover:bg-surface-hover hover:text-ink disabled:opacity-60"
+          className="flex min-h-11 w-full items-center justify-between rounded-b-card px-5 text-sm text-muted-foreground transition-colors hover:bg-surface-hover hover:text-ink disabled:opacity-60"
         >
           Feedback summary
           {isPending ? (

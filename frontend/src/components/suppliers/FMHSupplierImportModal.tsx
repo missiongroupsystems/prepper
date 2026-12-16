@@ -78,7 +78,7 @@ export function FMHSupplierImportModal({ isOpen, onClose }: FMHSupplierImportMod
       <div className="space-y-5">
         {/* Suppliers file */}
         <div>
-          <p className="text-[13px] font-medium text-muted-foreground mb-1.5">
+          <p className="text-meta font-medium text-muted-foreground mb-1.5">
             Suppliers file
           </p>
           <input
@@ -91,7 +91,7 @@ export function FMHSupplierImportModal({ isOpen, onClose }: FMHSupplierImportMod
           <button
             type="button"
             onClick={() => suppliersRef.current?.click()}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-input text-sm text-muted-foreground hover:bg-secondary transition-colors w-full"
+            className="flex items-center gap-2 px-3 py-2 rounded-card border border-input text-sm text-muted-foreground hover:bg-secondary transition-colors w-full"
           >
             <Upload className="h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="truncate">
@@ -102,7 +102,7 @@ export function FMHSupplierImportModal({ isOpen, onClose }: FMHSupplierImportMod
 
         {/* Pricings file */}
         <div>
-          <p className="text-[13px] font-medium text-muted-foreground mb-1.5">
+          <p className="text-meta font-medium text-muted-foreground mb-1.5">
             Supplier pricings file
           </p>
           <input
@@ -115,7 +115,7 @@ export function FMHSupplierImportModal({ isOpen, onClose }: FMHSupplierImportMod
           <button
             type="button"
             onClick={() => pricingsRef.current?.click()}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg border border-input text-sm text-muted-foreground hover:bg-secondary transition-colors w-full"
+            className="flex items-center gap-2 px-3 py-2 rounded-card border border-input text-sm text-muted-foreground hover:bg-secondary transition-colors w-full"
           >
             <Upload className="h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="truncate">

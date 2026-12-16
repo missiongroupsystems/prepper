@@ -73,7 +73,7 @@ export default function PreviewMenuPage({ params }: PreviewMenuPageProps) {
     return (
       <Page>
         <SectionHeader eyebrow="Kitchen · Menus" title="Menu preview" actions={backLink} />
-        <Skeleton className="h-96 rounded-lg" />
+        <Skeleton className="h-96 rounded-card" />
       </Page>
     );
   }
@@ -130,7 +130,7 @@ export default function PreviewMenuPage({ params }: PreviewMenuPageProps) {
               const open = !collapsed.has(section.id);
               const panelId = `menu-section-${section.id}`;
               return (
-                <section key={section.id} className="overflow-hidden rounded-lg bg-card hairline">
+                <section key={section.id} className="overflow-hidden rounded-card bg-card hairline">
                   <h2>
                     <button
                       type="button"
@@ -141,20 +141,20 @@ export default function PreviewMenuPage({ params }: PreviewMenuPageProps) {
                     >
                       {section.name}
                       <ChevronDown
-                        className={cn('size-5 shrink-0 text-tertiary transition-transform', !open && '-rotate-90')}
+                        className={cn('size-5 shrink-0 text-ink-tertiary transition-transform', !open && '-rotate-90')}
                         strokeWidth={1.5}
                         aria-hidden="true"
                       />
                     </button>
                   </h2>
                   {open && (
-                    <div id={panelId} className="border-t border-line p-5">
+                    <div id={panelId} className="border-t border-border p-5">
                       {section.items.length === 0 ? (
                         <EmptyState bare title="No dishes in this section" />
                       ) : (
                         <ul
                           className={
-                            layout === 'card' ? 'grid gap-4 sm:grid-cols-2' : 'flex flex-col divide-y divide-line'
+                            layout === 'card' ? 'grid gap-4 sm:grid-cols-2' : 'flex flex-col divide-y divide-border'
                           }
                         >
                           {section.items.map((item) => (

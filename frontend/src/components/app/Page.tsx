@@ -1,7 +1,8 @@
 /**
- * Page — the one content measure (styleguide §7.1), so gutters and reading width are decided
- * once: 1080px (`--content-max`), centred, with Workforce's gutters (22px on a phone, 32px from
- * `sm`, 48px with a 40px top from `lg`). Content scrolls in the shell's `<main>`.
+ * Page — the one content frame, so gutters and reading width are decided once: Sourcing's
+ * gutters (16px on a phone, 24px from `md`, 32px from `lg`) and a 1080px measure (`--content-max`),
+ * centred. The page head runs full bleed and sticks under the top bar, as in Sourcing; the rules
+ * live in styles/shell.css (`.page-frame`). Content scrolls in the shell's `<main>`.
  *
  * - default: the measure. Lists, forms, settings, detail pages.
  * - `wide`: the same gutters, no max-width. Dense tables that need the viewport.
@@ -30,10 +31,10 @@ export function Page({
   return (
     <div
       className={cn(
-        'mx-auto flex w-full flex-col gap-6 px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:pb-16 lg:pt-10',
-        !wide && 'max-w-(--content-max)',
+        'page-frame flex w-full flex-col gap-6 p-4 pb-12 md:p-6 md:pb-12 lg:p-8 lg:pb-16',
         className
       )}
+      data-wide={wide || undefined}
     >
       {children}
     </div>

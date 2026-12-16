@@ -1,9 +1,10 @@
 'use client';
 
 /**
- * Button (Mission Systems CI §9, §12.2). A pill — the product's one button shape — with an
- * accent primary, a hairline-outlined secondary, a text-only ghost and a danger fill.
- * Hover shifts background/opacity only; never move, scale or shadow.
+ * Button — Mission Sourcing's button (components/ui/button.tsx): a pill with an ink primary,
+ * a filled grey secondary, a text-only ghost and a danger fill. Hover lifts the fill 12% toward
+ * white; press dips the button to 94% (off under reduced motion); disabled is the control-off
+ * fill, never a faded copy.
  *
  * Sizes are explicit heights so a button, an input and a select in one row share a baseline:
  * `sm` 32 · `md` 36 · `lg` 40 · `icon` 36 square · `icon-sm` 32 square. Below `sm` (a phone)
@@ -30,13 +31,14 @@ const LEGACY_VARIANTS: Record<LegacyVariant, ButtonVariant> = {
 };
 
 const base =
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap select-none ' +
-  'transition-[background-color,border-color,opacity,color] duration-(--dur-quick) ease-(--ease-out-soft) ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ' +
-  'disabled:cursor-not-allowed disabled:opacity-50';
+  'inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-button border border-transparent font-medium whitespace-nowrap select-none ' +
+  'transition-[color,background-color,border-color,transform] duration-[180ms] ease-settle ' +
+  'active:not-disabled:scale-[0.94] motion-reduce:active:not-disabled:scale-100 ' +
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ' +
+  'disabled:cursor-not-allowed [&_svg]:shrink-0';
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-[13px] max-sm:h-10',
+  sm: 'h-8 px-3 text-meta max-sm:h-10',
   md: 'h-9 px-4 text-sm max-sm:h-11',
   lg: 'h-10 px-5 text-sm max-sm:h-11',
   icon: 'size-9 px-0 max-sm:size-11',
@@ -44,15 +46,17 @@ const sizes: Record<ButtonSize, string> = {
 };
 
 const variants: Record<ButtonVariant, string> = {
-  // Accent fill — the one primary action per view. Press is one step darker.
+  // Ink fill — the one primary action per view.
   primary:
-    'bg-accent text-accent-foreground hover:opacity-90 active:bg-accent-press active:opacity-100 disabled:hover:opacity-50',
-  // Outlined on the lifted surface — the default non-primary action.
+    'bg-primary font-semibold text-primary-foreground hover:bg-[color-mix(in_oklab,var(--color-primary),white_12%)] active:bg-[color-mix(in_oklab,var(--color-primary),white_20%)] disabled:bg-control-off disabled:text-ink-tertiary',
+  // A grey fill — the default non-primary action.
   secondary:
-    'border border-hairline-strong bg-card text-ink hover:bg-surface-hover active:bg-surface-active',
-  ghost: 'bg-transparent text-ink hover:bg-surface-hover active:bg-surface-active',
-  // Destructive confirm — the danger fill, never the accent.
-  danger: 'bg-danger text-destructive-foreground hover:opacity-90 disabled:hover:opacity-50',
+    'bg-surface-hover text-foreground hover:bg-surface-selected aria-expanded:bg-surface-selected disabled:bg-control-off disabled:text-ink-tertiary',
+  ghost:
+    'text-ink-secondary hover:bg-accent hover:text-foreground aria-expanded:bg-accent disabled:text-ink-tertiary',
+  // Destructive confirm — the error fill, never the brand.
+  danger:
+    'bg-destructive font-semibold text-destructive-foreground hover:bg-[color-mix(in_oklab,var(--color-destructive),white_12%)] disabled:bg-control-off disabled:text-ink-tertiary',
 };
 
 function resolveVariant(variant: ButtonVariant | LegacyVariant): ButtonVariant {
@@ -86,6 +90,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ref={ref}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      data-variant={resolveVariant(variant)}
       className={buttonClasses(variant, size, className)}
       {...props}
     >

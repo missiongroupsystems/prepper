@@ -57,11 +57,11 @@ function FooterAction({
         'inline-flex h-8 min-w-8 items-center justify-center gap-1 rounded-full px-2 text-xs font-medium tnum max-sm:h-11 max-sm:min-w-11',
         'transition-colors duration-(--dur-quick) hover:bg-surface-hover',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-        pressed && 'bg-surface-active text-ink',
+        pressed && 'bg-surface-selected text-ink',
         !pressed && hasCount && tone === 'info' && 'text-info',
         !pressed && hasCount && tone === 'warning' && 'text-warning',
-        !pressed && !hasCount && 'text-tertiary hover:text-ink',
-        tone === 'danger' && 'text-tertiary hover:text-danger'
+        !pressed && !hasCount && 'text-ink-tertiary hover:text-ink',
+        tone === 'danger' && 'text-ink-tertiary hover:text-error'
       )}
     >
       <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
@@ -88,7 +88,7 @@ export function DishFooter({
   return (
     <div className="flex flex-col gap-3 hairline-t pt-3">
       <div className="flex items-center gap-1">
-        <label className="mr-auto inline-flex min-h-8 cursor-pointer items-center gap-2 text-[13px] text-muted-foreground select-none max-sm:min-h-11">
+        <label className="mr-auto inline-flex min-h-8 cursor-pointer items-center gap-2 text-meta text-muted-foreground select-none max-sm:min-h-11">
           <Checkbox checked={item.is_highlight} onChange={(e) => dish.save({ is_highlight: e.target.checked })} />
           Highlight
         </label>
@@ -131,7 +131,7 @@ function TagPicker({ icons, onChange }: { icons: string[]; onChange: (icons: str
               'inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-medium max-sm:h-10',
               'transition-colors duration-(--dur-quick)',
               'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-              active ? 'bg-accent text-accent-foreground' : 'bg-surface-sunken text-muted-foreground hover:text-ink'
+              active ? 'bg-primary text-primary-foreground' : 'bg-surface-sunken text-muted-foreground hover:text-ink'
             )}
           >
             <span aria-hidden="true">{key}</span>

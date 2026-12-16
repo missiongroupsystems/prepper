@@ -66,20 +66,20 @@ export type ViewMode = 'list' | 'card';
  * inline-editable titles (menu name, section name, dish name).
  */
 export const inlineFieldClasses =
-  'w-full min-w-0 rounded-md border border-transparent bg-transparent px-2 -mx-2 text-ink ' +
-  'placeholder:text-placeholder transition-[border-color,background-color] duration-(--dur-quick) ' +
+  'w-full min-w-0 rounded-inset border border-transparent bg-transparent px-2 -mx-2 text-ink ' +
+  'placeholder:text-ink-tertiary transition-[border-color,background-color] duration-(--dur-quick) ' +
   'hover:border-input focus:border-input focus:bg-surface-sunken ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 /** Quiet icon button in a card/section header: 32px, 44px on a phone. */
 export const quietIconClasses =
-  'inline-flex size-8 shrink-0 items-center justify-center rounded-full text-tertiary max-sm:size-11 ' +
+  'inline-flex size-8 shrink-0 items-center justify-center rounded-full text-ink-tertiary max-sm:size-11 ' +
   'transition-colors duration-(--dur-quick) hover:bg-surface-hover hover:text-ink ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 /** Suggestion list anchored under a field. */
 export const popoverClasses =
-  'absolute left-0 top-full z-50 mt-1 w-full overflow-y-auto rounded-lg bg-popover py-1 shadow-pop hairline';
+  'absolute left-0 top-full z-50 mt-1 w-full overflow-y-auto rounded-card bg-popover py-1 shadow-[var(--shadow-popover)] hairline';
 
 export const popoverOptionClasses =
-  'flex w-full items-center gap-1.5 px-3 py-1.5 text-left text-[13px] text-ink hover:bg-surface-hover';
+  'flex w-full items-center gap-1.5 px-3 py-1.5 text-left text-meta text-ink hover:bg-surface-hover';

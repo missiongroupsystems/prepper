@@ -43,7 +43,7 @@ export function OverviewInstructions({ recipe }: { recipe: Recipe }) {
       ) : recipe.instructions_raw ? (
         <p className="text-sm whitespace-pre-wrap text-ink">{recipe.instructions_raw}</p>
       ) : (
-        <p className="text-sm text-tertiary">No instructions yet</p>
+        <p className="text-sm text-ink-tertiary">No instructions yet</p>
       )}
     </OverviewSection>
   );

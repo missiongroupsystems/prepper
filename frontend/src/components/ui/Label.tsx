@@ -11,7 +11,7 @@ export const Label = forwardRef<HTMLLabelElement, LabelHTMLAttributes<HTMLLabelE
   ({ className, ...props }, ref) => (
     <label
       ref={ref}
-      className={cn('text-[13px] leading-5 font-medium text-muted-foreground select-none', className)}
+      className={cn('text-meta leading-5 font-medium text-muted-foreground select-none', className)}
       {...props}
     />
   )
@@ -19,9 +19,9 @@ export const Label = forwardRef<HTMLLabelElement, LabelHTMLAttributes<HTMLLabelE
 Label.displayName = 'Label';
 
 export function FieldHint({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-xs text-tertiary', className)} {...props} />;
+  return <p className={cn('text-xs text-ink-tertiary', className)} {...props} />;
 }
 
 export function FieldError({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p role="alert" className={cn('text-xs text-danger', className)} {...props} />;
+  return <p role="alert" className={cn('text-xs text-error', className)} {...props} />;
 }

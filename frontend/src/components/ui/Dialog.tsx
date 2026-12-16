@@ -17,7 +17,7 @@ import { useOverlay } from './useOverlay';
 import { Portal } from './Portal';
 import { OverlayFooter, OverlayHeader } from './OverlayHeader';
 
-const SIZES = { sm: 'max-w-sm', md: 'max-w-md', lg: 'max-w-2xl' } as const;
+const SIZES = { sm: 'max-w-sm', md: 'max-w-[440px]', lg: 'max-w-2xl' } as const;
 
 export interface DialogProps {
   open: boolean;
@@ -68,7 +68,7 @@ export function Dialog({
           aria-describedby={description ? descriptionId : undefined}
           tabIndex={-1}
           className={cn(
-            'animate-fade-in relative z-10 flex max-h-[85vh] w-full flex-col overflow-hidden rounded-xl bg-card shadow-pop outline-none hairline',
+            'animate-fade-in relative z-10 flex max-h-[85vh] w-full flex-col overflow-hidden rounded-card border bg-popover shadow-[var(--shadow-modal)] outline-none',
             SIZES[size],
             className
           )}

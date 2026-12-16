@@ -58,7 +58,7 @@ export function StagedRecipeCard({
         </div>
       ) : (
         <div className="flex h-20 items-center justify-center bg-muted">
-          <ImagePlus className="size-7 text-placeholder" strokeWidth={1.5} aria-hidden="true" />
+          <ImagePlus className="size-7 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
         </div>
       )}
 
@@ -67,13 +67,13 @@ export function StagedRecipeCard({
           {...listeners}
           {...attributes}
           aria-label={`Drag ${name}`}
-          className="mt-0.5 cursor-grab touch-none text-tertiary hover:text-ink"
+          className="mt-0.5 cursor-grab touch-none text-ink-tertiary hover:text-ink"
         >
           <GripVertical className="size-5" strokeWidth={1.5} aria-hidden="true" />
         </button>
         <div className="min-w-0 flex-1">
           <DisplayName name={staged.recipe.name} className="text-sm font-medium text-ink" />
-          <span className="text-xs text-tertiary">Recipe</span>
+          <span className="text-xs text-ink-tertiary">Recipe</span>
         </div>
         <RowActions itemName={name} onRemove={onRemove} />
       </div>
@@ -126,7 +126,7 @@ export function StagedRecipeCard({
                     const scaledQty = parseFloat((ri.quantity * scale).toFixed(3));
                     const unit = ri.base_unit || ri.unit;
                     return (
-                      <li key={ri.id} className="rounded-md bg-secondary p-2">
+                      <li key={ri.id} className="rounded-inset bg-secondary p-2">
                         <DisplayName
                           name={ri.ingredient?.name || `Ingredient #${ri.ingredient_id}`}
                           className="font-medium text-ink"
@@ -152,7 +152,7 @@ export function StagedRecipeCard({
                   })}
                 </ul>
               ) : (
-                <p className="mt-1 text-tertiary">No ingredients</p>
+                <p className="mt-1 text-ink-tertiary">No ingredients</p>
               )}
             </div>
 
@@ -163,7 +163,7 @@ export function StagedRecipeCard({
                   {subRecipes.map((sr) => {
                     const child = allRecipes?.find((r) => r.id === sr.child_recipe_id);
                     return (
-                      <li key={sr.id} className="rounded-md bg-secondary p-2">
+                      <li key={sr.id} className="rounded-inset bg-secondary p-2">
                         <div className="font-medium text-ink">
                           {formatDisplayName(child?.name || `Recipe #${sr.child_recipe_id}`)}
                         </div>

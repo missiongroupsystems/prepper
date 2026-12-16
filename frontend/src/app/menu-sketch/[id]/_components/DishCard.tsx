@@ -40,7 +40,7 @@ export function DishCard({
       className={cn(
         'flex flex-col gap-4',
         item.is_highlight && 'bg-surface-selected',
-        isSelected && 'ring-1 ring-accent'
+        isSelected && 'ring-1 ring-primary'
       )}
     >
       <div className="-mt-1 -mr-2 -ml-2 flex items-center gap-1">
@@ -59,7 +59,7 @@ export function DishCard({
         <button
           type="button"
           onClick={() => dish.setConfirmDelete(true)}
-          className={cn(quietIconClasses, 'hover:text-danger')}
+          className={cn(quietIconClasses, 'hover:text-error')}
           aria-label={`Remove ${dishLabel}`}
           title="Remove dish"
         >

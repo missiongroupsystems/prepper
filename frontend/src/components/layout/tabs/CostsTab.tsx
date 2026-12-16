@@ -14,9 +14,9 @@ import type { CostingResult } from '@/types';
 function SummaryFigure({ label, value, hint }: { label: string; value: number | null; hint?: string }) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="text-xs font-medium text-tertiary">{label}</dt>
+      <dt className="text-xs font-medium text-ink-tertiary">{label}</dt>
       <dd className="text-xl font-medium tabular-nums text-ink">{formatCurrency(value)}</dd>
-      {hint && <dd className="text-xs text-tertiary">{hint}</dd>}
+      {hint && <dd className="text-xs text-ink-tertiary">{hint}</dd>}
     </div>
   );
 }
@@ -37,7 +37,7 @@ function CostSummary({ costing }: { costing: CostingResult }) {
 
 function MissingCosts({ names }: { names: string[] }) {
   return (
-    <div role="status" className="flex gap-3 rounded-lg bg-warning-subtle p-4 text-warning">
+    <div role="status" className="flex gap-3 rounded-card bg-warning-tint p-4 text-warning">
       <TriangleAlert className="mt-0.5 size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <div className="text-sm">
         <p className="font-medium">No price yet for {names.length === 1 ? 'one ingredient' : `${names.length} ingredients`}</p>
@@ -51,7 +51,7 @@ function CostBreakdown({ recipeId }: { recipeId: number }) {
   const { data: costing, isLoading, error } = useCosting(recipeId);
   const { data: recipesData } = useRecipes({ page_size: 30 });
 
-  if (isLoading) return <Skeleton className="h-64 rounded-lg" />;
+  if (isLoading) return <Skeleton className="h-64 rounded-card" />;
 
   // The costing endpoint 404s for a recipe with nothing in it, so an error reads as empty.
   const isEmpty = error || !costing || (costing.breakdown.length === 0 && costing.sub_recipe_breakdown.length === 0);
@@ -71,14 +71,14 @@ function CostBreakdown({ recipeId }: { recipeId: number }) {
       <CostSummary costing={costing} />
       {costing.missing_costs.length > 0 && <MissingCosts names={costing.missing_costs} />}
       <section className="flex flex-col gap-3" aria-labelledby="ingredient-costs">
-        <h2 id="ingredient-costs" className="text-base font-medium text-ink">
+        <h2 id="ingredient-costs" className="text-title-sm font-medium text-ink">
           Ingredients
         </h2>
         <IngredientCostTable costing={costing} />
       </section>
       {costing.sub_recipe_breakdown.length > 0 && (
         <section className="flex flex-col gap-3" aria-labelledby="sub-recipe-costs">
-          <h2 id="sub-recipe-costs" className="text-base font-medium text-ink">
+          <h2 id="sub-recipe-costs" className="text-title-sm font-medium text-ink">
             Sub-recipes
           </h2>
           <SubRecipeCostTable costing={costing} recipesById={recipesById} />

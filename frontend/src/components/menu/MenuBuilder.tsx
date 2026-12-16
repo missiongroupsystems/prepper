@@ -123,7 +123,7 @@ export function MenuBuilder({ menu }: { menu?: MenuDetail }) {
 
       <section className="flex flex-col gap-4" aria-labelledby="menu-sections-heading">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="menu-sections-heading" className="text-base font-medium text-ink">
+          <h2 id="menu-sections-heading" className="text-title-sm font-medium text-ink">
             Sections
           </h2>
           {draft.sections.length > 0 && addSectionButton}

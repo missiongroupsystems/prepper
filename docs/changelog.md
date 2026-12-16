@@ -6,6 +6,8 @@ All notable changes to Mission Recipes are documented here.
 
 ## Index
 
+- **[0.2.0](#020---2026-12-16)** — Mission Sourcing's Design Language: Monochrome Ink Tokens, Instrument Sans + Geist, Sourcing Primitives & Shell, the New Recipes Logo, and a Design-Language Guard Test
+- **[0.1.8](#018---2026-12-16)** — No Scrollbar Under Tab Rails: Inset-Shadow Hairline, `no-scrollbar` Utility & a Guard Test
 - **[0.1.7](#017---2026-10-28)** — Redesign Phase 3: Every Page on Page/SectionHeader, Recipe Canvas Split (3,181 → 244 Lines), SidePanel Forms, Autosave Menu Builder, Shared Supplier Links Table, Theme-Aware Version Trees
 - **[0.1.6](#016---2026-10-28)** — Menu Sketch Editor Layout: 1080px Measure, Section Hierarchy, Restyled Dish Cards on 2A Primitives, 1,860-Line Page Split into Components
 - **[0.1.5](#015---2026-10-28)** — Full, Readable Entity Names: Display-Time Formatter for ALL-CAPS FMH Names, Split SKU Codes, No Truncation on Cards
@@ -65,6 +67,41 @@ All notable changes to Mission Recipes are documented here.
 - **[0.0.3](#003---2024-11-27)** — Database Migration: Alembic Initial Tables to Supabase + PostgreSQL JSON Compatibility Fix
 - **[0.0.2](#002---2024-11-27)** — Frontend Implementation: Next.js 15 Recipe Canvas with Drag-and-Drop, Autosave & TanStack Query
 - **[0.0.1](#001---2024-11-27)** — Backend Foundation: FastAPI + SQLModel with 17 API Endpoints, Domain Services & Unit Conversion
+---
+
+## [0.2.0] - 2026-12-16
+
+### Changed
+
+#### Recipes now follows Mission Sourcing's design language
+
+Dani chose Mission Sourcing as the design source from now on (16 Dec 2026). Recipes moves off the Workforce forest-green look onto Sourcing's, copied from geddit-one `dev/dani`.
+
+- **Tokens** (`styles/tokens.css`, `app/globals.css`): Sourcing's HSL triplets, light and dark, used as `hsl(var(--x))`. Brand is ink; forest green is gone. `accent` is now the hover surface. Feedback colours are `success` / `warning` / `info` / `error` with `-tint` and `-strong`. Recipes' status pills keep their words on the new colours; archived stays neutral.
+- **Fonts**: Instrument Sans, Geist and Geist Mono through `next/font` replace Satoshi. The Satoshi files stay on disk, unused.
+- **Type, radius and motion roles** from Sourcing: the `text-label` … `text-page` ladder, `rounded-control` / `card` / `sheet` / `button` roles, `ease-settle`, and shadows from `--shadow-popover|drawer|modal`. A one-off sweep renamed the old classes in 157 files.
+- **Primitives** (`components/ui`): ink pill `Button` with `data-variant`, filled fields, `Card` with an optional `CardTitle` icon, framed `Table` without a header fill, floating `SidePanel`, 440px `Dialog`, filled `SegmentedControl`, and inverse toasts that close on click (`lib/toast-click-dismiss.ts`, from Sourcing).
+- **Shell**: sidebar on `bg-sidebar` with the collapse toggle in its foot, sentence-case section names, a 56px top bar, and a sticky full-bleed page header with a 1px rule. Content keeps the 1080px measure (`.page-frame` in `styles/shell.css`).
+- **New Recipes logo** (Mission Systems shared drive, App Logos/Recipes): the bowl-and-three-dots mark. `BrandLogo` redrawn; `public/logo/` has the black and white lockups and `MS-Recipes-appicon.svg`; favicon, apple icon and PWA icons regenerated; the tasting email PNG replaced. Manifest theme colour is ink.
+- **`/design-system`** shows the new tokens, ladder, radius roles and both logo tones.
+- **Docs**: `docs/references/design.md` is now a short pointer to Sourcing plus Recipes' departures (1080px measure, autosave, status words, optional card icon, 17px page title).
+
+### Added
+
+- **`components/ui/designLanguage.test.ts`**, ported from Sourcing: fails on literal cubic-beziers, uppercase class strings, hand-sized card titles, off-ladder headings, hard-coded text sizes, non-role corners, bare `rounded`, retired colour or shadow names, `var()` without `hsl()`, literal white or black, and hex in components. Each rule carries a frozen backlog that may only shrink.
+
+---
+
+## [0.1.8] - 2026-12-16
+
+### Fixed
+
+#### No scrollbar under tab rails
+
+- **A scrollbar showed under every `TabRail`** (Settings, Dishes, R&D, Ingredients, the dish page), wherever the OS shows scrollbars. Each tab pulled its 2px underline a pixel past the row (`-mb-px border-b-2`) to cover the rail's `border-b`. On an `overflow-x-auto` row that pixel is overflow, so the row scrolled by 1px and drew a bar. The hairline is now an inset shadow painted under the tabs, nothing hangs past the row, and a rail too narrow for its tabs still scrolls sideways with the bar hidden. This is the fix Mission Sourcing made in its `TabBar` on 27 Nov 2026.
+- **New `no-scrollbar` utility** in `globals.css` for any sideways strip.
+- **Guarded**: `components/ui/scrollRows.test.ts` fails on a tab underline pulled past its row, or a sideways-scrolling flex row without `no-scrollbar`. `docs/references/design.md` §5 records the rule.
+
 ---
 
 ## [0.1.7] - 2026-10-28

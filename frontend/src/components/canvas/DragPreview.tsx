@@ -13,16 +13,16 @@ import { itemLabel } from './canvasModel';
 
 function DragPreviewCard({ name, meta, imageUrl }: { name: string; meta: string; imageUrl?: string | null }) {
   return (
-    <div className="w-48 overflow-hidden rounded-lg bg-card shadow-pop hairline">
+    <div className="w-48 overflow-hidden rounded-card bg-card shadow-[var(--shadow-popover)] hairline">
       <div className="relative flex h-20 items-center justify-center bg-muted">
         {imageUrl ? (
           <Image src={imageUrl} alt={name} fill className="object-cover" />
         ) : (
-          <ImagePlus className="size-7 text-placeholder" strokeWidth={1.5} aria-hidden="true" />
+          <ImagePlus className="size-7 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
         )}
       </div>
       <div className="flex items-center gap-2 px-3 pt-2">
-        <GripVertical className="size-4 shrink-0 text-tertiary" strokeWidth={1.5} aria-hidden="true" />
+        <GripVertical className="size-4 shrink-0 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
         <span className="truncate text-sm font-medium text-ink">{itemLabel(name)}</span>
       </div>
       <div className="px-3 pb-3 pt-2">

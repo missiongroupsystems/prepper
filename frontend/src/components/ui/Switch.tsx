@@ -30,13 +30,13 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           onCheckedChange?.(e.currentTarget.checked);
         }}
         className={cn(
-          'relative inline-flex h-5 w-9 shrink-0 cursor-pointer appearance-none items-center rounded-full bg-track',
-          'transition-colors duration-(--dur-quick) ease-(--ease-out-soft) checked:bg-accent',
+          'relative inline-flex h-5 w-9 shrink-0 cursor-pointer appearance-none items-center rounded-full bg-control-off',
+          'transition-colors duration-(--dur-quick) ease-settle checked:bg-primary',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
           'disabled:cursor-not-allowed disabled:opacity-50',
           // Knob
-          'before:pointer-events-none before:absolute before:top-0.5 before:left-0.5 before:size-4 before:rounded-full before:bg-card before:shadow-card before:content-[""]',
-          'before:transition-transform before:duration-(--dur-quick) before:ease-(--ease-out-soft) checked:before:translate-x-4',
+          'before:pointer-events-none before:absolute before:top-0.5 before:left-0.5 before:size-4 before:rounded-full before:bg-card before:shadow-sm before:content-[""]',
+          'before:transition-transform before:duration-(--dur-quick) before:ease-settle checked:before:translate-x-4',
           className
         )}
         {...props}

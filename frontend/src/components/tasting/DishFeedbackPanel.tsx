@@ -35,9 +35,9 @@ export function DishFeedbackPanel({ recipeId, sessionId, currentUserId, isPartic
   };
 
   return (
-    <div className="flex flex-col gap-3 border-t border-line px-4 pt-4 pb-4">
+    <div className="flex flex-col gap-3 border-t border-border px-4 pt-4 pb-4">
       {recipeNotes.length === 0 && !showAddForm ? (
-        <p className="rounded-md border border-dashed border-line py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-inset border border-dashed border-border py-6 text-center text-sm text-muted-foreground">
           No feedback recorded yet
         </p>
       ) : (
@@ -61,7 +61,7 @@ export function DishFeedbackPanel({ recipeId, sessionId, currentUserId, isPartic
             onClick={() => setShowAddForm(!showAddForm)}
             aria-expanded={showAddForm}
             aria-controls={formId}
-            className="-ml-1 flex min-h-9 items-center gap-1.5 self-start rounded-md px-1 text-sm font-medium text-muted-foreground transition-colors hover:text-ink max-sm:min-h-11"
+            className="-ml-1 flex min-h-9 items-center gap-1.5 self-start rounded-inset px-1 text-sm font-medium text-muted-foreground transition-colors hover:text-ink max-sm:min-h-11"
           >
             <ChevronDown
               className={cn('size-4 transition-transform', showAddForm && 'rotate-180')}
@@ -71,7 +71,7 @@ export function DishFeedbackPanel({ recipeId, sessionId, currentUserId, isPartic
             Add feedback
           </button>
           {showAddForm && (
-            <div id={formId} className="rounded-lg bg-surface-sunken p-4">
+            <div id={formId} className="rounded-card bg-surface-sunken p-4">
               <FeedbackForm onSubmit={handleAdd} onCancel={() => setShowAddForm(false)} submitLabel="Add feedback" />
             </div>
           )}

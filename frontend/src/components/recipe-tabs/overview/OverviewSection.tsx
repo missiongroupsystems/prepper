@@ -18,7 +18,7 @@ export function OverviewSection({
   return (
     <Card className={cn('flex flex-col gap-4', className)} aria-labelledby={headingId} role="region">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={headingId} className="text-base font-medium text-ink">
+        <h2 id={headingId} className="text-title-sm font-medium text-ink">
           {title}
         </h2>
         {actions}
@@ -32,7 +32,7 @@ export function OverviewSection({
 export function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
-      <dt className="text-xs font-medium text-tertiary">{label}</dt>
+      <dt className="text-xs font-medium text-ink-tertiary">{label}</dt>
       <dd className="text-sm text-ink">{children}</dd>
     </div>
   );

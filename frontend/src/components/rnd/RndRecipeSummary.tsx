@@ -24,18 +24,18 @@ export function RndRecipeSummary({ recipe, outlets, outletMap, categoryLinks, al
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <dl className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
           <div className="flex flex-col gap-0.5">
-            <dt className="text-[13px] font-medium text-muted-foreground">Yield</dt>
+            <dt className="text-meta font-medium text-muted-foreground">Yield</dt>
             <dd className="text-ink tabular-nums">
               {recipe.yield_quantity} {recipe.yield_unit}
             </dd>
           </div>
           <div className="flex flex-col gap-0.5">
-            <dt className="text-[13px] font-medium text-muted-foreground">Created</dt>
+            <dt className="text-meta font-medium text-muted-foreground">Created</dt>
             <dd className="text-ink tabular-nums">{new Date(recipe.created_at).toLocaleDateString()}</dd>
           </div>
           {recipe.updated_at !== recipe.created_at && (
             <div className="flex flex-col gap-0.5">
-              <dt className="text-[13px] font-medium text-muted-foreground">Updated</dt>
+              <dt className="text-meta font-medium text-muted-foreground">Updated</dt>
               <dd className="text-ink tabular-nums">{new Date(recipe.updated_at).toLocaleDateString()}</dd>
             </div>
           )}
@@ -46,7 +46,7 @@ export function RndRecipeSummary({ recipe, outlets, outletMap, categoryLinks, al
             {outlets?.map((recipeOutlet) => {
               const outlet = outletMap.get(recipeOutlet.outlet_id);
               return (
-                <Badge key={recipeOutlet.outlet_id} className="text-[13px]">
+                <Badge key={recipeOutlet.outlet_id} className="text-meta">
                   {outlet?.code || `Outlet #${recipeOutlet.outlet_id}`}
                 </Badge>
               );
@@ -54,13 +54,13 @@ export function RndRecipeSummary({ recipe, outlets, outletMap, categoryLinks, al
             {categoryLinks.map((link) => {
               const category = allCategories.find((c) => c.id === link.category_id);
               return category ? (
-                <Badge key={link.id} variant="info" className="text-[13px]">
+                <Badge key={link.id} variant="info" className="text-meta">
                   {formatDisplayName(category.name)}
                 </Badge>
               ) : null;
             })}
             {allergens.map((allergen) => (
-              <Badge key={allergen.id} variant="warning" className="text-[13px]">
+              <Badge key={allergen.id} variant="warning" className="text-meta">
                 {allergen.name}
               </Badge>
             ))}
@@ -68,7 +68,7 @@ export function RndRecipeSummary({ recipe, outlets, outletMap, categoryLinks, al
         )}
 
         {recipe.description && (
-          <p className="max-w-[65ch] border-t border-line pt-4 text-sm leading-relaxed whitespace-pre-wrap text-muted-foreground">
+          <p className="max-w-[65ch] border-t border-border pt-4 text-sm leading-relaxed whitespace-pre-wrap text-muted-foreground">
             {recipe.description}
           </p>
         )}

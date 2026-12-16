@@ -43,7 +43,7 @@ export function IngredientAllergens({ ingredientId }: { ingredientId: number }) 
 
   return (
     <section className="flex flex-col gap-3" aria-labelledby="ingredient-allergens">
-      <h2 id="ingredient-allergens" className="text-lg">
+      <h2 id="ingredient-allergens" className="text-title-sm">
         Allergens
       </h2>
       <Table framed>

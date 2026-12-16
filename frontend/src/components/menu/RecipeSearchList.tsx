@@ -45,11 +45,11 @@ export function RecipeSearchList({
         onChange={(e) => setSearch(e.target.value)}
         onClear={() => setSearch('')}
       />
-      <div className="overflow-hidden rounded-lg hairline">
+      <div className="overflow-hidden rounded-card hairline">
         {!isLoading && recipes.length === 0 ? (
           <EmptyState bare title="No dishes found" description="Try a different name." />
         ) : (
-          <ul className="max-h-80 divide-y divide-line overflow-y-auto">
+          <ul className="max-h-80 divide-y divide-border overflow-y-auto">
             {recipes.map((recipe) => {
               const unavailable = unavailableIds.has(recipe.id);
               const selected = selectedIds.has(recipe.id);
@@ -63,21 +63,21 @@ export function RecipeSearchList({
                     className={cn(
                       'flex min-h-11 w-full items-center gap-3 px-3 py-2 text-left text-sm text-ink transition-colors',
                       'hover:bg-surface-hover focus-visible:bg-surface-hover focus-visible:outline-none',
-                      'disabled:cursor-not-allowed disabled:text-disabled disabled:hover:bg-transparent',
+                      'disabled:cursor-not-allowed disabled:text-ink-tertiary disabled:hover:bg-transparent',
                       selected && 'bg-surface-hover'
                     )}
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'grid size-[18px] shrink-0 place-items-center rounded-sm border border-input',
-                        selected && 'border-accent bg-accent text-accent-foreground'
+                        'grid size-[18px] shrink-0 place-items-center rounded-item border border-input',
+                        selected && 'border-primary bg-primary text-primary-foreground'
                       )}
                     >
                       {selected && <Check className="size-3" strokeWidth={1.5} />}
                     </span>
                     <span className="min-w-0 flex-1 truncate">{formatDisplayName(recipe.name)}</span>
-                    {unavailable && <span className="shrink-0 text-[13px] text-tertiary">On this section</span>}
+                    {unavailable && <span className="shrink-0 text-meta text-ink-tertiary">On this section</span>}
                   </button>
                 </li>
               );

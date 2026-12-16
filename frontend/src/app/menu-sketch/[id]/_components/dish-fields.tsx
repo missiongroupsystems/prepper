@@ -103,7 +103,7 @@ export function DishNameField({
             </button>
           ))}
           {filtered.length > NAME_SUGGESTION_LIMIT && (
-            <p className="px-3 py-1.5 text-xs text-tertiary">
+            <p className="px-3 py-1.5 text-xs text-ink-tertiary">
               +{filtered.length - NAME_SUGGESTION_LIMIT} more
             </p>
           )}
@@ -147,7 +147,7 @@ export function PriceField({
 export function CostPercent({ item, className }: { item: MenuSketchSectionItem; className?: string }) {
   const pct = costPercent(item);
   return (
-    <span className={cn('tnum', pct == null ? 'text-tertiary' : 'text-ink', className)}>
+    <span className={cn('tnum', pct == null ? 'text-ink-tertiary' : 'text-ink', className)}>
       {pct != null ? `${pct}%` : '—'}
     </span>
   );

@@ -17,15 +17,15 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
 /** The sunken pill track with its 2px inset. */
-export const segmentedTrackClasses = 'inline-flex items-center gap-0.5 rounded-full bg-surface-sunken p-0.5 hairline';
+export const segmentedTrackClasses = 'inline-flex items-center gap-0.5 rounded-full bg-surface-hover p-0.5';
 
-/** One segment: accent fill + inverse text when selected, secondary text when not. */
+/** One segment: a raised white chip on the grey track when selected (Launchpad), secondary text when not. */
 export function segmentedSegmentClasses(isActive: boolean): string {
   return cn(
     'inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap',
     'transition-colors duration-(--dur-base) max-sm:min-h-11',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-    isActive ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-ink'
+    isActive ? 'bg-card text-ink shadow-sm' : 'text-muted-foreground hover:text-ink'
   );
 }
 

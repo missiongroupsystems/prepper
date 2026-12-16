@@ -8,9 +8,9 @@ export default function DesignSystemPage() {
         <header className="mb-12 flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="eyebrow mb-1">Mission Systems</p>
-            <h1 className="text-2xl font-medium text-foreground mb-2">Mission Recipes design system</h1>
+            <h1 className="text-display font-medium text-foreground mb-2">Mission Recipes design system</h1>
             <p className="text-muted-foreground">
-              Tokens, themes, type and brand — aligned with Mission Workforce.
+              Tokens, themes, type and brand — aligned with Mission Sourcing.
             </p>
           </div>
           <ThemeToggle />

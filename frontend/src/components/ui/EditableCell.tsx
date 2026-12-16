@@ -91,13 +91,13 @@ export function EditableCell({
         setIsEditing(true);
       }}
       className={cn(
-        'max-w-full cursor-text rounded-md px-2 py-1 transition-colors duration-(--dur-quick) hover:bg-surface-hover',
+        'max-w-full cursor-text rounded-inset px-2 py-1 transition-colors duration-(--dur-quick) hover:bg-surface-hover',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         type === 'number' && 'tabular-nums',
         className
       )}
     >
-      {display || <span className="text-placeholder">{placeholder || '—'}</span>}
+      {display || <span className="text-ink-tertiary">{placeholder || '—'}</span>}
     </span>
   );
 }

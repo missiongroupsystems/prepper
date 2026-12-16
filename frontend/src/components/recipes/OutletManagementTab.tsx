@@ -138,7 +138,7 @@ export function OutletManagementTab({ userType }: OutletManagementTabProps) {
                 </div>
               </div>
               {isExpanded && (
-                <div className="ml-4 flex flex-col gap-2 border-l border-line pl-6">
+                <div className="ml-4 flex flex-col gap-2 border-l border-border pl-6">
                   {children.map((child) => (
                     <OutletListRow key={child.id} outlet={child} parentOutletName={parent.name} />
                   ))}

@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export function FilterGroup({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div role="group" aria-label={label} className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:gap-3">
-      <span className="shrink-0 text-[13px] font-medium text-muted-foreground sm:w-28 sm:pt-1.5">{label}</span>
+      <span className="shrink-0 text-meta font-medium text-muted-foreground sm:w-28 sm:pt-1.5">{label}</span>
       <div className="flex min-w-0 flex-wrap items-center gap-1.5">{children}</div>
     </div>
   );
@@ -22,9 +22,9 @@ export function FilterPill({ pressed, onClick, children }: { pressed: boolean; o
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        'rounded-full px-3 py-1 text-[13px] font-medium transition-colors duration-(--dur-quick) max-sm:min-h-10',
+        'rounded-full px-3 py-1 text-meta font-medium transition-colors duration-(--dur-quick) max-sm:min-h-10',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-        pressed ? 'bg-accent text-accent-foreground' : 'bg-surface-sunken text-ink hairline hover:bg-surface-hover'
+        pressed ? 'bg-primary text-primary-foreground' : 'bg-surface-sunken text-ink hairline hover:bg-surface-hover'
       )}
     >
       {children}

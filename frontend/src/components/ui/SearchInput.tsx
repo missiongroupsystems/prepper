@@ -17,7 +17,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
     return (
       <div className="relative">
         <Search
-          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-tertiary"
+          className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-tertiary"
           strokeWidth={1.5}
           aria-hidden="true"
         />
@@ -38,7 +38,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
             type="button"
             aria-label="Clear search"
             onClick={onClear}
-            className="absolute top-1/2 right-2 grid size-6 -translate-y-1/2 place-items-center rounded-sm text-tertiary transition-colors duration-(--dur-quick) hover:bg-surface-hover hover:text-ink"
+            className="absolute top-1/2 right-2 grid size-6 -translate-y-1/2 place-items-center rounded-item text-ink-tertiary transition-colors duration-(--dur-quick) hover:bg-surface-hover hover:text-ink"
           >
             <X className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
           </button>

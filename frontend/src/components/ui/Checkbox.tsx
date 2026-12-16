@@ -24,9 +24,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         id={inputId}
         type="checkbox"
         className={cn(
-          'size-[18px] shrink-0 cursor-pointer rounded-sm border border-input bg-card accent-accent',
+          'size-4 shrink-0 cursor-pointer rounded-mark border border-input bg-card accent-primary',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-          'aria-invalid:outline-2 aria-invalid:outline-danger',
+          'aria-invalid:outline-2 aria-invalid:outline-error',
           'disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}

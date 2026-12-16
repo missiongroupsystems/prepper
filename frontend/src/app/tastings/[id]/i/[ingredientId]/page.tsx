@@ -48,11 +48,11 @@ export default function IngredientTastingPage() {
           description={
             <span className="flex flex-wrap gap-1.5">
               {ingredient.is_halal ? (
-                <Badge variant="success" className="text-[13px]">Halal</Badge>
+                <Badge variant="success" className="text-meta">Halal</Badge>
               ) : (
-                <Badge className="text-[13px]">Non-halal</Badge>
+                <Badge className="text-meta">Non-halal</Badge>
               )}
-              {!ingredient.is_active && <Badge variant="warning" className="text-[13px]">Archived</Badge>}
+              {!ingredient.is_active && <Badge variant="warning" className="text-meta">Archived</Badge>}
             </span>
           }
         />

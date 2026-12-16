@@ -94,7 +94,7 @@ export function LibraryBrowser({
                       aria-pressed={selected}
                       className={cn(
                         'rounded-full px-2.5 py-1 text-xs font-medium transition-colors',
-                        selected ? 'bg-accent text-accent-foreground' : 'bg-secondary text-muted-foreground hover:bg-surface-hover'
+                        selected ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground hover:bg-surface-hover'
                       )}
                     >
                       {category.name}
@@ -143,7 +143,7 @@ export function LibraryBrowser({
         {data.isLoading ? (
           <LibrarySkeleton />
         ) : data.hasError ? (
-          <p className="rounded-lg bg-danger-subtle p-3 text-center text-sm text-danger">Failed to load items</p>
+          <p className="rounded-card bg-error-tint p-3 text-center text-sm text-error">Failed to load items</p>
         ) : (
           <div className="space-y-4">
             {showIngredients && (
@@ -157,15 +157,15 @@ export function LibraryBrowser({
                           type="button"
                           onClick={data.quickAdd}
                           disabled={isQuickAdding}
-                          className="mb-2 flex min-h-11 w-full items-center gap-2 rounded-lg border border-dashed border-input px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-hover disabled:opacity-50"
+                          className="mb-2 flex min-h-11 w-full items-center gap-2 rounded-card border border-dashed border-input px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-hover disabled:opacity-50"
                         >
                           <Plus className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                           <span className="truncate">Add &ldquo;{search.trim()}&rdquo;</span>
                         </button>
-                        <p className="text-sm text-tertiary">No matching ingredients</p>
+                        <p className="text-sm text-ink-tertiary">No matching ingredients</p>
                       </>
                     ) : (
-                      <p className="text-sm text-tertiary">No ingredients yet</p>
+                      <p className="text-sm text-ink-tertiary">No ingredients yet</p>
                     )}
                   </div>
                 ) : (
@@ -188,7 +188,7 @@ export function LibraryBrowser({
               <section aria-label="Items">
                 {activeTab === 'all' && <h3 className="eyebrow mb-2 px-1">Items</h3>}
                 {recipes.length === 0 ? (
-                  <p className="px-1 text-sm text-tertiary">{search ? 'No matches' : 'No dishes yet'}</p>
+                  <p className="px-1 text-sm text-ink-tertiary">{search ? 'No matches' : 'No dishes yet'}</p>
                 ) : (
                   <div className="space-y-1.5">
                     {recipes.map((recipe) => (
@@ -211,7 +211,7 @@ export function LibraryBrowser({
             )}
 
             {activeTab === 'all' && ingredients.length === 0 && recipes.length === 0 && !search && (
-              <p className="py-8 text-center text-sm text-tertiary">No items yet</p>
+              <p className="py-8 text-center text-sm text-ink-tertiary">No items yet</p>
             )}
           </div>
         )}

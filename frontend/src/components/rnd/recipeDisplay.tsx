@@ -17,7 +17,7 @@ const STATUS_VARIANTS: Record<RecipeStatus, BadgeVariant> = {
 
 export function RecipeStatusBadge({ status }: { status: RecipeStatus }) {
   return (
-    <Badge variant={STATUS_VARIANTS[status]} className="text-[13px]">
+    <Badge variant={STATUS_VARIANTS[status]} className="text-meta">
       {status.charAt(0).toUpperCase() + status.slice(1)}
     </Badge>
   );
@@ -32,12 +32,12 @@ export function RecipeThumb({ recipe, size = 'md' }: { recipe: Recipe; size?: 'm
         alt={formatDisplayName(recipe.name)}
         width={size === 'lg' ? 128 : 56}
         height={size === 'lg' ? 128 : 56}
-        className={cn(box, 'shrink-0 rounded-md object-cover')}
+        className={cn(box, 'shrink-0 rounded-inset object-cover')}
       />
     );
   }
   return (
-    <div className={cn(box, 'flex shrink-0 items-center justify-center rounded-md bg-surface-sunken text-placeholder')}>
+    <div className={cn(box, 'flex shrink-0 items-center justify-center rounded-inset bg-surface-sunken text-ink-tertiary')}>
       <ImagePlus className={size === 'lg' ? 'size-8' : 'size-5'} strokeWidth={1.5} aria-hidden="true" />
     </div>
   );

@@ -31,9 +31,9 @@ export function DishRow({
   return (
     <div
       className={cn(
-        'rounded-lg hairline',
+        'rounded-card hairline',
         item.is_highlight ? 'bg-surface-selected' : 'bg-card',
-        isSelected && 'ring-1 ring-accent'
+        isSelected && 'ring-1 ring-primary'
       )}
     >
       <div className={cn(LIST_COLUMNS, 'items-center gap-x-3 gap-y-2 px-3 py-2')}>
@@ -55,7 +55,7 @@ export function DishRow({
           {item.recipe_id ? (
             <IngredientSearchInput item={item} recipeIngredients={dish.recipeIngredients} className="-ml-2" />
           ) : (
-            <span className="text-sm text-tertiary">—</span>
+            <span className="text-sm text-ink-tertiary">—</span>
           )}
         </div>
 

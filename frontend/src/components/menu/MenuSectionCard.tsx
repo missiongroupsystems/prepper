@@ -35,7 +35,7 @@ export function MenuSectionCard({
   };
   return (
     <Card role="region" aria-label={label} className="flex flex-col p-0">
-      <div className="flex items-center gap-2 border-b border-line px-3 py-3">
+      <div className="flex items-center gap-2 border-b border-border px-3 py-3">
         <DragHandle label={`Reorder ${label}`} {...handle} />
         <Input
           aria-label="Section name"
@@ -77,7 +77,7 @@ export function MenuSectionCard({
         <>
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
             <SortableContext items={section.items.map((i) => i.key)} strategy={verticalListSortingStrategy}>
-              <div className="flex flex-col divide-y divide-line px-2">
+              <div className="flex flex-col divide-y divide-border px-2">
                 {section.items.map((item) => (
                   <Sortable key={item.key} id={item.key}>
                     {(itemHandle) => (
@@ -93,7 +93,7 @@ export function MenuSectionCard({
               </div>
             </SortableContext>
           </DndContext>
-          <div className="border-t border-line px-3 py-2">
+          <div className="border-t border-border px-3 py-2">
             <Button variant="ghost" size="sm" onClick={onAddDishes}>
               <Plus className="size-4" strokeWidth={1.5} aria-hidden="true" />
               Add dishes

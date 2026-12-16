@@ -35,7 +35,7 @@ export function OverviewDescription({ recipe, canEdit }: { recipe: Recipe; canEd
   if (!canEdit) {
     return (
       <OverviewSection title="Description">
-        <p className={recipe.description ? 'whitespace-pre-wrap text-sm text-ink' : 'text-sm text-tertiary'}>
+        <p className={recipe.description ? 'whitespace-pre-wrap text-sm text-ink' : 'text-sm text-ink-tertiary'}>
           {recipe.description || 'No description yet'}
         </p>
       </OverviewSection>

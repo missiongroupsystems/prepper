@@ -20,7 +20,7 @@ interface StarRatingProps {
 export function StarRating({ rating, onChange, label = 'Overall rating', size = 'md' }: StarRatingProps) {
   const icon = size === 'sm' ? 'size-3.5' : 'size-5';
   const starClass = (star: number) =>
-    cn(icon, rating && star <= rating ? 'fill-ink text-ink' : 'text-placeholder');
+    cn(icon, rating && star <= rating ? 'fill-ink text-ink' : 'text-ink-tertiary');
 
   if (!onChange) {
     return (
@@ -46,7 +46,7 @@ export function StarRating({ rating, onChange, label = 'Overall rating', size = 
           aria-checked={rating === star}
           aria-label={`${star} out of 5`}
           onClick={() => onChange(star)}
-          className="flex size-9 items-center justify-center rounded-md transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-ring max-sm:size-11"
+          className="flex size-9 items-center justify-center rounded-inset transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-ring max-sm:size-11"
         >
           <Star className={starClass(star)} strokeWidth={1.5} aria-hidden="true" />
         </button>

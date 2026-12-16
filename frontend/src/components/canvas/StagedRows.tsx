@@ -12,7 +12,7 @@ import { DisplayName, LineCost, QuantityStepper, RowActions, SupplierSelect, Uni
 import type { StagedIngredient, StagedRecipe } from './types';
 import { itemLabel } from './canvasModel';
 
-const rowClasses = 'rounded-lg bg-card px-4 py-3 hairline transition-colors hover:border-input';
+const rowClasses = 'rounded-card bg-card px-4 py-3 hairline transition-colors hover:border-input';
 
 export function StagedIngredientRow({
   staged,
@@ -41,7 +41,7 @@ export function StagedIngredientRow({
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <DisplayName name={staged.ingredient.name} className="text-sm font-medium text-ink" />
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-sm text-tertiary">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-sm text-ink-tertiary">
             <span>{staged.unit}</span>
             {categoryName && (
               <>
@@ -99,7 +99,7 @@ export function StagedRecipeRow({
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <DisplayName name={staged.recipe.name} className="text-sm font-medium text-ink" />
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-sm text-tertiary">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-sm text-ink-tertiary">
             <span>
               {staged.recipe.yield_quantity} {staged.recipe.yield_unit}
             </span>
@@ -115,7 +115,7 @@ export function StagedRecipeRow({
       </div>
       <div className="mt-3 flex items-center gap-2">
         <QuantityStepper value={staged.quantity} onChange={onQuantityChange} itemName={name} />
-        <span className="text-sm text-tertiary">portion</span>
+        <span className="text-sm text-ink-tertiary">portion</span>
       </div>
 
       {hasDetail && (

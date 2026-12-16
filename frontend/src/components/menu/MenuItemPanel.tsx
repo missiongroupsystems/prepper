@@ -60,7 +60,7 @@ export function MenuItemPanel({
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-1.5">
           <Label id={`${id}-dish`}>Dish</Label>
-          <div className="flex items-center justify-between gap-3 rounded-md bg-surface-sunken px-3 py-2 hairline">
+          <div className="flex items-center justify-between gap-3 rounded-inset bg-surface-sunken px-3 py-2 hairline">
             <span id={`${id}-dish-name`} className="min-w-0 truncate text-sm text-ink">
               {formatDisplayName(item.recipe_name)}
             </span>

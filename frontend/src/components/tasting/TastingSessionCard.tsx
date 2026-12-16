@@ -25,15 +25,15 @@ export function TastingSessionCard({ session, expired, isOwn, isInvited }: Tasti
     : null;
 
   return (
-    <Link href={`/tastings/${session.id}`} className="block h-full rounded-lg">
+    <Link href={`/tastings/${session.id}`} className="block h-full rounded-card">
       <Card interactive className={cn('flex h-full flex-col gap-3', expired && 'bg-surface-sunken')}>
         <div className="flex flex-wrap items-start gap-2">
           <p className={cn('min-w-0 flex-1 text-base font-medium', expired ? 'text-muted-foreground' : 'text-ink')}>
             {session.name}
           </p>
-          {isOwn && <Badge variant="success" className="text-[13px]">Yours</Badge>}
-          {!isOwn && isInvited && <Badge variant="info" className="text-[13px]">Invited</Badge>}
-          {expired && <Badge className="text-[13px]">Past</Badge>}
+          {isOwn && <Badge variant="success" className="text-meta">Yours</Badge>}
+          {!isOwn && isInvited && <Badge variant="info" className="text-meta">Invited</Badge>}
+          {expired && <Badge className="text-meta">Past</Badge>}
         </div>
 
         <ul className="flex flex-col gap-1 text-sm text-muted-foreground">
@@ -55,7 +55,7 @@ export function TastingSessionCard({ session, expired, isOwn, isInvited }: Tasti
           )}
         </ul>
 
-        <p className="mt-auto truncate border-t border-line pt-3 text-sm text-tertiary">{notesPreview ?? 'No notes'}</p>
+        <p className="mt-auto truncate border-t border-border pt-3 text-sm text-ink-tertiary">{notesPreview ?? 'No notes'}</p>
       </Card>
     </Link>
   );

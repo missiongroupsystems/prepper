@@ -99,7 +99,7 @@ export function RecipeImageCarousel({ recipeId, recipeName, ingredients }: Recip
   return (
     <div className="space-y-4">
       {/* Carousel */}
-      <div className="relative bg-secondary rounded-xl overflow-hidden mx-auto max-w-sm max-h-96">
+      <div className="relative bg-secondary rounded-sheet overflow-hidden mx-auto max-w-sm max-h-96">
         {hasImages ? (
           <>
             <Image
@@ -113,14 +113,14 @@ export function RecipeImageCarousel({ recipeId, recipeName, ingredients }: Recip
               <>
                 <button
                   onClick={handlePrevious}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-[var(--color-scrim)] hover:opacity-80 text-[var(--color-text-inverse)] p-2 rounded-full transition-opacity"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-scrim hover:opacity-80 text-white p-2 rounded-full transition-opacity"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="h-5 w-5" />
                 </button>
                 <button
                   onClick={handleNext}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-[var(--color-scrim)] hover:opacity-80 text-[var(--color-text-inverse)] p-2 rounded-full transition-opacity"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-scrim hover:opacity-80 text-white p-2 rounded-full transition-opacity"
                   aria-label="Next image"
                 >
                   <ChevronRight className="h-5 w-5" />

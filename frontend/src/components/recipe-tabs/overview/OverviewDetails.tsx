@@ -31,10 +31,10 @@ function RecipeImage({ recipe, canEdit, ingredientNames }: { recipe: Recipe; can
           alt={recipe.name}
           width={IMAGE_SIZE}
           height={IMAGE_SIZE}
-          className="size-24 rounded-lg object-cover md:size-32"
+          className="size-24 rounded-card object-cover md:size-32"
         />
       ) : (
-        <div className="flex size-24 items-center justify-center rounded-lg bg-surface-sunken text-placeholder md:size-32">
+        <div className="flex size-24 items-center justify-center rounded-card bg-surface-sunken text-ink-tertiary md:size-32">
           <ImagePlus className="size-8" strokeWidth={1.5} aria-hidden="true" />
         </div>
       )}

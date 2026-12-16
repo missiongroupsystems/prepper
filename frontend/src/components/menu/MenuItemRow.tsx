@@ -26,7 +26,7 @@ export function MenuItemRow({
       <button
         type="button"
         onClick={onEdit}
-        className="flex min-h-11 min-w-0 flex-1 items-center gap-4 rounded-md px-2 text-left hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-ring"
+        className="flex min-h-11 min-w-0 flex-1 items-center gap-4 rounded-inset px-2 text-left hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-ring"
       >
         <span className="min-w-0 flex-1 truncate text-sm text-ink">{name}</span>
         <span className="shrink-0 text-sm text-muted-foreground tabular-nums">

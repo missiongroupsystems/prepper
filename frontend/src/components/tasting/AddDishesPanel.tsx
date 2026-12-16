@@ -89,7 +89,7 @@ export function AddDishesPanel({
           />
         </div>
 
-        <ul className="flex flex-col divide-y divide-line rounded-lg hairline">
+        <ul className="flex flex-col divide-y divide-border rounded-card hairline">
           {availableRecipes.length === 0 && (
             <li className="p-4 text-center text-sm text-muted-foreground">
               {searchQuery ? 'No dishes match your search' : 'No dishes available'}

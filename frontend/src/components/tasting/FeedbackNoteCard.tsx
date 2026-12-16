@@ -27,7 +27,7 @@ interface FeedbackNoteCardProps<N extends FeedbackNote> {
 function NoteBlock({ label, text }: { label: string; text: string }) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="text-[13px] font-medium text-muted-foreground">{label}</dt>
+      <dt className="text-meta font-medium text-muted-foreground">{label}</dt>
       <dd className="text-sm leading-relaxed whitespace-pre-line text-ink">{text}</dd>
     </div>
   );
@@ -68,7 +68,7 @@ export function FeedbackNoteCard<N extends FeedbackNote>({
       <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <p className="text-base font-medium text-ink">{note.taster_name || 'Taster'}</p>
-          {showOwnerBadge && isAuthor && <Badge variant="info" className="text-[13px]">You</Badge>}
+          {showOwnerBadge && isAuthor && <Badge variant="info" className="text-meta">You</Badge>}
           {note.decision && <DecisionBadge decision={note.decision} />}
         </div>
         {isAuthor && (
@@ -106,7 +106,7 @@ export function FeedbackNoteCard<N extends FeedbackNote>({
       ) : (
         <>
           <div className="flex items-center gap-2">
-            <span className="text-[13px] font-medium text-muted-foreground">Overall</span>
+            <span className="text-meta font-medium text-muted-foreground">Overall</span>
             <StarRating rating={note.overall_rating} />
             {note.overall_rating && (
               <span className="text-sm text-muted-foreground tabular-nums">{note.overall_rating}/5</span>

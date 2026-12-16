@@ -19,7 +19,7 @@ function formatDate(dateStr: string | null): string {
 function NoteField({ label, children }: { label: string; children: string }) {
   return (
     <div>
-      <dt className="text-xs font-medium text-tertiary">{label}</dt>
+      <dt className="text-xs font-medium text-ink-tertiary">{label}</dt>
       <dd className="mt-0.5 text-sm text-ink">{children}</dd>
     </div>
   );
@@ -27,7 +27,7 @@ function NoteField({ label, children }: { label: string; children: string }) {
 
 function TastingNoteCard({ note }: { note: TastingNoteWithRecipe }) {
   return (
-    <Link href={`/tastings/${note.session_id}`} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-ring">
+    <Link href={`/tastings/${note.session_id}`} className="block rounded-card focus-visible:outline-2 focus-visible:outline-ring">
       <Card interactive className="flex flex-col gap-3">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="font-medium text-ink">{note.session_name || 'Untitled session'}</p>
@@ -38,7 +38,7 @@ function TastingNoteCard({ note }: { note: TastingNoteWithRecipe }) {
           {note.feedback && <NoteField label="Feedback">{note.feedback}</NoteField>}
           {note.action_items && <NoteField label="Action items">{note.action_items}</NoteField>}
         </dl>
-        {!note.feedback && !note.action_items && <p className="text-sm text-tertiary">No feedback recorded</p>}
+        {!note.feedback && !note.action_items && <p className="text-sm text-ink-tertiary">No feedback recorded</p>}
       </Card>
     </Link>
   );
@@ -48,7 +48,7 @@ function TastingNotesList({ recipeId }: { recipeId: number }) {
   const { data: notes, isLoading, error } = useRecipeTastingNotes(recipeId);
 
   if (isLoading) {
-    return Array.from({ length: NOTE_SKELETON_COUNT }, (_, i) => <Skeleton key={i} className="h-32 w-full rounded-lg" />);
+    return Array.from({ length: NOTE_SKELETON_COUNT }, (_, i) => <Skeleton key={i} className="h-32 w-full rounded-card" />);
   }
   if (error || !notes) {
     return <EmptyState icon={Wine} title="Tasting notes could not be loaded" description="Try again in a moment." />;

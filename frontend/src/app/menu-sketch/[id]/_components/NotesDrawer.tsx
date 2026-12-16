@@ -19,7 +19,7 @@ export function NotesDrawer({ notes, onSave }: { notes: string | null | undefine
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex h-11 w-full items-center gap-2 text-[13px] font-medium text-muted-foreground hover:text-ink"
+          className="flex h-11 w-full items-center gap-2 text-meta font-medium text-muted-foreground hover:text-ink"
         >
           <ChevronUp
             className={cn('size-4 transition-transform duration-(--dur-base)', open && 'rotate-180')}

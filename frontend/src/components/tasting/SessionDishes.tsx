@@ -146,11 +146,11 @@ export function SessionDishes({
   return (
     <section aria-labelledby="session-dishes-heading" className="flex flex-col gap-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="session-dishes-heading" className="flex items-center gap-2 text-lg font-medium text-ink">
+        <h2 id="session-dishes-heading" className="flex items-center gap-2 text-title-sm font-medium text-ink">
           <ChefHat className="size-5 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
           Dishes
           {sessionRecipes.length > 0 && (
-            <Badge className="text-[13px] tabular-nums">
+            <Badge className="text-meta tabular-nums">
               {reviewedCount} of {sessionRecipes.length} reviewed by you
             </Badge>
           )}
@@ -165,8 +165,8 @@ export function SessionDishes({
 
       {isLoading && (
         <div className="flex flex-col gap-2">
-          <Skeleton className="h-14 rounded-lg" />
-          <Skeleton className="h-14 rounded-lg" />
+          <Skeleton className="h-14 rounded-card" />
+          <Skeleton className="h-14 rounded-card" />
         </div>
       )}
 

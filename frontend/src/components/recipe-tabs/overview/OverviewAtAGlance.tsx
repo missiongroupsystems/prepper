@@ -11,11 +11,11 @@ import { Fact, OverviewSection } from './OverviewSection';
 const PERCENT = 100;
 
 function QuantityList({ rows, empty }: { rows: { key: number; name: ReactNode; quantity: string }[]; empty: string }) {
-  if (rows.length === 0) return <p className="text-sm text-tertiary">{empty}</p>;
+  if (rows.length === 0) return <p className="text-sm text-ink-tertiary">{empty}</p>;
   return (
     <ul className="flex flex-col">
       {rows.map((row) => (
-        <li key={row.key} className="flex items-baseline justify-between gap-4 border-b border-line py-2 text-sm last:border-b-0">
+        <li key={row.key} className="flex items-baseline justify-between gap-4 border-b border-border py-2 text-sm last:border-b-0">
           <span className="min-w-0 text-ink">{row.name}</span>
           <span className="shrink-0 tabular-nums text-muted-foreground">{row.quantity}</span>
         </li>
@@ -83,7 +83,7 @@ export function OverviewAtAGlance({
             )}
           </dl>
         ) : (
-          <p className="text-sm text-tertiary">Nothing to cost yet</p>
+          <p className="text-sm text-ink-tertiary">Nothing to cost yet</p>
         )}
       </OverviewSection>
     </div>

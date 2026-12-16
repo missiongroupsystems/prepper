@@ -1,4 +1,4 @@
-import type { FMHImportResult } from '@/types';
+import type { FMHImportResult, ProductListImportResult } from '@/types';
 import type {
   Recipe,
   Ingredient,
@@ -1532,15 +1532,6 @@ export async function importSuppliersFMH(
   });
 }
 
-export async function importIngredientsFMH(productsFile: File): Promise<FMHImportResult> {
-  const form = new FormData();
-  form.append('products_file', productsFile);
-  return fetchApiFormData<FMHImportResult>('/ingredients/fmh-import', {
-    method: 'POST',
-    body: form,
-  });
-}
-
 export async function downloadFMHSampleSupplier(): Promise<Blob> {
   return fetchApiBlob('/suppliers/fmh-sample-supplier');
 }
@@ -1549,21 +1540,17 @@ export async function downloadFMHSampleSupplierPricings(): Promise<Blob> {
   return fetchApiBlob('/suppliers/fmh-sample-supplier-pricings');
 }
 
-export async function downloadFMHSampleItems(): Promise<Blob> {
-  return fetchApiBlob('/ingredients/fmh-sample-items');
-}
-
-export async function importIngredientsBuyCatalogue(file: File): Promise<FMHImportResult> {
+export async function importIngredientsProductList(file: File): Promise<ProductListImportResult> {
   const form = new FormData();
   form.append('products_file', file);
-  return fetchApiFormData<FMHImportResult>('/ingredients/buy-catalogue-import', {
+  return fetchApiFormData<ProductListImportResult>('/ingredients/product-list-import', {
     method: 'POST',
     body: form,
   });
 }
 
-export async function downloadBuyCatalogueTemplate(): Promise<Blob> {
-  return fetchApiBlob('/ingredients/buy-catalogue-template');
+export async function downloadProductListTemplate(): Promise<Blob> {
+  return fetchApiBlob('/ingredients/product-list-template');
 }
 
 // ============ Menu Sketches ============

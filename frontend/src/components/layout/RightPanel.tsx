@@ -44,7 +44,7 @@ export function RightPanel({ outlets }: RightPanelProps) {
   return (
     <aside aria-label="Library" className="flex h-full w-72 shrink-0 flex-col border-l xl:w-80 border-border bg-secondary">
       <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
-        <h2 className="text-sm font-medium text-ink">Library</h2>
+        <h2 className="text-title-sm font-medium text-ink">Library</h2>
         <div className="flex items-center gap-1">
           <Button
             variant="ghost"

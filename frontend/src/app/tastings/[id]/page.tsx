@@ -180,7 +180,7 @@ export default function TastingSessionDetailPage() {
         <SectionHeader
           eyebrow="Tasting session"
           title={session.name}
-          description={isCreator ? <Badge variant="success" className="text-[13px]">Your session</Badge> : undefined}
+          description={isCreator ? <Badge variant="success" className="text-meta">Your session</Badge> : undefined}
           actions={
             <>
               <Button variant="secondary" onClick={handleCopyInvite}>

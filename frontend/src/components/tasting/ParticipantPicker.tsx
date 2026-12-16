@@ -53,9 +53,9 @@ export function ParticipantPicker({
             const isCreator = user.id === creatorId;
             return (
               <li key={user.id}>
-                <Badge className="gap-1 py-0.5 pr-1 text-[13px] text-ink">
+                <Badge className="gap-1 py-0.5 pr-1 text-meta text-ink">
                   {user.username}
-                  {isCreator && <span className="text-tertiary">(organiser)</span>}
+                  {isCreator && <span className="text-ink-tertiary">(organiser)</span>}
                   {!disabled && !isCreator && (
                     <button
                       type="button"
@@ -84,7 +84,7 @@ export function ParticipantPicker({
             placeholder="Add people by name or email…"
           />
           {query && (
-            <ul className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-lg border border-line bg-popover py-1 text-popover-foreground shadow-pop">
+            <ul className="absolute z-10 mt-1 max-h-56 w-full overflow-y-auto rounded-card border border-border bg-popover py-1 text-popover-foreground shadow-[var(--shadow-popover)]">
               {filtered.length === 0 ? (
                 <li className="px-3 py-2 text-sm text-muted-foreground">No people found</li>
               ) : (

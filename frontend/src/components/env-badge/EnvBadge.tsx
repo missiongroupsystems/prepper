@@ -24,7 +24,7 @@ export function EnvBadge({
   return (
     <span
       title={build ? `${description} · build ${build}` : description}
-      className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium tracking-wide whitespace-nowrap ${tone} ${className}`}
+      className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-figure-xs leading-4 font-medium tracking-wide whitespace-nowrap ${tone} ${className}`}
     >
       {label}
     </span>

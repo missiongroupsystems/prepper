@@ -10,7 +10,7 @@ export function Spinner({ className }: { className?: string }) {
       role="status"
       aria-label="Working"
       className={cn(
-        'inline-block size-4 shrink-0 animate-spin rounded-full border-2 border-accent/25 border-t-accent',
+        'inline-block size-4 shrink-0 animate-spin rounded-full border-2 border-primary/25 border-t-primary',
         'motion-reduce:animate-none',
         className
       )}

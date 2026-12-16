@@ -33,7 +33,7 @@ export function ReviewSessionCard({ session, readyForReviewRecipeIds }: ReviewSe
   });
 
   return (
-    <Link href={`/tastings/${session.id}`} className="block rounded-lg">
+    <Link href={`/tastings/${session.id}`} className="block rounded-card">
       <Card interactive className="flex flex-col gap-2">
         <p className="text-base font-medium text-ink">{session.name}</p>
         <ul className="flex flex-col gap-1 text-sm text-muted-foreground">

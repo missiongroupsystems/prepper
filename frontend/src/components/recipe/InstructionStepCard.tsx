@@ -89,8 +89,8 @@ export function InstructionStepCard({
       ref={setNodeRef}
       style={style}
       className={cn(
-        'rounded-lg border border-border bg-card',
-        isDragging && 'opacity-50 shadow-elevation-2'
+        'rounded-card border border-border bg-card',
+        isDragging && 'opacity-50 shadow-md'
       )}
     >
       <div className="flex items-start gap-3 p-4">

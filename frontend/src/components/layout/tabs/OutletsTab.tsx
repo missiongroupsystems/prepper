@@ -119,7 +119,7 @@ export function OutletsTab({ outlets = [] }: OutletsTabProps) {
               return (
                 <TableRow key={ro.outlet_id}>
                   <TableCell>{name}</TableCell>
-                  <TableCell className="font-mono text-xs text-tertiary">
+                  <TableCell className="font-mono text-xs text-ink-tertiary">
                     {outletsById.get(ro.outlet_id)?.code ?? '—'}
                   </TableCell>
                   <TableCell>

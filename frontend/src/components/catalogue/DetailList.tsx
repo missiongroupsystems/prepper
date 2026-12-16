@@ -28,9 +28,9 @@ export function DetailField({
 }) {
   return (
     <div className={cn('flex min-w-0 flex-col gap-1', wide && 'sm:col-span-2')}>
-      <dt className="text-[13px] leading-5 font-medium text-muted-foreground">
+      <dt className="text-meta leading-5 font-medium text-muted-foreground">
         {label}
-        {hint && <span className="ml-2 font-normal text-tertiary">{hint}</span>}
+        {hint && <span className="ml-2 font-normal text-ink-tertiary">{hint}</span>}
       </dt>
       <dd className="min-w-0 text-sm text-ink">{children}</dd>
     </div>
@@ -39,7 +39,7 @@ export function DetailField({
 
 export function RecordTimestamps({ createdAt, updatedAt }: { createdAt: string; updatedAt: string }) {
   return (
-    <p className="border-t border-line pt-4 text-sm text-tertiary">
+    <p className="border-t border-border pt-4 text-sm text-ink-tertiary">
       Created {new Date(createdAt).toLocaleDateString()}
       {updatedAt !== createdAt && ` · Updated ${new Date(updatedAt).toLocaleDateString()}`}
     </p>

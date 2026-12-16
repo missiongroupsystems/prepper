@@ -8,7 +8,7 @@ import { Section } from './primitives';
 /** The same primitives under a forced `.light` and `.dark` scope, side by side, whatever the page theme. */
 function Sampler({ theme }: { theme: 'light' | 'dark' }) {
   return (
-    <div className={cn(theme, 'rounded-xl bg-background p-5 text-foreground hairline')}>
+    <div className={cn(theme, 'rounded-sheet bg-background p-5 text-foreground hairline')}>
       <p className="eyebrow mb-4">{theme === 'light' ? 'Light' : 'Dark'}</p>
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">

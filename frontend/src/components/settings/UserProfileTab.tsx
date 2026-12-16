@@ -19,8 +19,8 @@ function timeAgo(dateStr: string): string {
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1 border-b border-line pb-3">
-      <dt className="text-[13px] font-medium text-muted-foreground">{label}</dt>
+    <div className="flex flex-col gap-1 border-b border-border pb-3">
+      <dt className="text-meta font-medium text-muted-foreground">{label}</dt>
       <dd className="text-base text-ink">{children}</dd>
     </div>
   );
@@ -45,7 +45,7 @@ export function UserProfileTab() {
           userLoading ? (
             <Skeleton className="h-4 w-32" />
           ) : user?.updated_at ? (
-            <span className="text-sm text-tertiary">Last updated {timeAgo(user.updated_at)}</span>
+            <span className="text-sm text-ink-tertiary">Last updated {timeAgo(user.updated_at)}</span>
           ) : undefined
         }
       />
@@ -58,12 +58,12 @@ export function UserProfileTab() {
       </dl>
 
       <section className="flex flex-col gap-3">
-        <h3 className="text-[13px] font-medium text-muted-foreground">Assigned outlet</h3>
+        <h3 className="text-meta font-medium text-muted-foreground">Assigned outlet</h3>
         {outletLoading ? (
-          <Skeleton className="h-20 rounded-lg" />
+          <Skeleton className="h-20 rounded-card" />
         ) : outlet ? (
           <Card className="flex items-center gap-4 px-5 py-4">
-            <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface-sunken text-tertiary">
+            <span className="grid size-10 shrink-0 place-items-center rounded-inset bg-surface-sunken text-ink-tertiary">
               <Store className="size-5" strokeWidth={1.5} aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">

@@ -63,7 +63,7 @@ export function CanvasLayout({ showBackLink = false, showTabs = true }: CanvasLa
         <div className="flex shrink-0 items-center justify-between border-b border-border/60 bg-background px-3">
           <Link
             href="/recipes"
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:text-ink max-sm:min-h-11"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-inset px-2 text-sm text-muted-foreground transition-colors hover:text-ink max-sm:min-h-11"
           >
             <ArrowLeft className="size-4" strokeWidth={1.5} aria-hidden="true" />
             Recipes

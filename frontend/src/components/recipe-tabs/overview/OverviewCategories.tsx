@@ -65,7 +65,7 @@ export function OverviewCategories({ recipeId, canEdit }: { recipeId: number; ca
   return (
     <OverviewSection title="Categories">
       <div className="flex flex-wrap items-center gap-2">
-        {linked.length === 0 && <p className="text-sm text-tertiary">No categories yet</p>}
+        {linked.length === 0 && <p className="text-sm text-ink-tertiary">No categories yet</p>}
         {linked.map(({ link, category }) => (
           <span key={link.id} className="inline-flex items-center gap-1 rounded-full bg-surface-sunken py-1 pr-1 pl-3 text-sm text-ink">
             {category.name}
@@ -90,8 +90,8 @@ export function OverviewCategories({ recipeId, canEdit }: { recipeId: number; ca
               Add category
             </Button>
             {isOpen && (
-              <div className="absolute top-full left-0 z-50 mt-2 w-64 overflow-hidden rounded-lg bg-popover shadow-pop hairline">
-                <div className="border-b border-line p-2">
+              <div className="absolute top-full left-0 z-50 mt-2 w-64 overflow-hidden rounded-card bg-popover shadow-[var(--shadow-popover)] hairline">
+                <div className="border-b border-border p-2">
                   <Input
                     placeholder="Search categories"
                     aria-label="Search categories"
@@ -108,12 +108,12 @@ export function OverviewCategories({ recipeId, canEdit }: { recipeId: number; ca
                     </button>
                   ))}
                   {available.length === 0 && search && (
-                    <button type="button" onClick={createAndAdd} disabled={isCreating} className={`${PICKER_ITEM} text-accent`}>
+                    <button type="button" onClick={createAndAdd} disabled={isCreating} className={`${PICKER_ITEM} text-primary`}>
                       Create &ldquo;{search}&rdquo;
                     </button>
                   )}
                   {available.length === 0 && !search && (
-                    <p className="px-4 py-3 text-center text-sm text-tertiary">
+                    <p className="px-4 py-3 text-center text-sm text-ink-tertiary">
                       {allCategories.length === 0 ? 'No categories yet' : 'Every category is added'}
                     </p>
                   )}

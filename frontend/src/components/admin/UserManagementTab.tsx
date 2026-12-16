@@ -125,7 +125,7 @@ export function UserManagementTab() {
                     </TableCell>
                     <TableCell>
                       {isAdmin ? (
-                        <span className="text-tertiary">—</span>
+                        <span className="text-ink-tertiary">—</span>
                       ) : (
                         <Switch
                           checked={user.is_manager}
@@ -139,7 +139,7 @@ export function UserManagementTab() {
                     </TableCell>
                     <TableCell className="min-w-48">
                       {isAdmin ? (
-                        <span className="text-tertiary">All outlets</span>
+                        <span className="text-ink-tertiary">All outlets</span>
                       ) : (
                         <Select
                           aria-label={`${user.username}'s outlet`}

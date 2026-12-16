@@ -61,7 +61,7 @@ export function FeedbackForm({
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="flex flex-col gap-1.5">
-        <p id={`${id}-rating`} className="text-[13px] font-medium text-muted-foreground">
+        <p id={`${id}-rating`} className="text-meta font-medium text-muted-foreground">
           Overall rating
         </p>
         <StarRating rating={overallRating} onChange={setOverallRating} label="Overall rating" />

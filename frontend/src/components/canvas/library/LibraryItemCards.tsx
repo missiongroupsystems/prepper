@@ -18,11 +18,11 @@ import { CANVAS_ADD_INGREDIENT_EVENT, CANVAS_ADD_RECIPE_EVENT } from '../types';
 import { itemLabel } from '../canvasModel';
 
 const cardClasses =
-  'group flex items-center gap-2.5 rounded-lg bg-card px-3 py-2.5 hairline transition-colors hover:border-input';
+  'group flex items-center gap-2.5 rounded-card bg-card px-3 py-2.5 hairline transition-colors hover:border-input';
 const addButtonClasses =
   'grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors ' +
   'hover:bg-surface-hover hover:text-ink disabled:opacity-40 pointer-coarse:size-11';
-const handleClasses = 'touch-none text-tertiary hover:text-ink';
+const handleClasses = 'touch-none text-ink-tertiary hover:text-ink';
 
 export function DraggableIngredientCard({
   ingredient,
@@ -55,8 +55,8 @@ export function DraggableIngredientCard({
       )}
       <div className="min-w-0 flex-1">
         <DisplayName name={ingredient.name} className="text-sm font-medium text-ink" />
-        {supplier && <p className="truncate text-xs text-tertiary">{formatDisplayName(supplier)}</p>}
-        <p className="truncate text-xs text-tertiary">
+        {supplier && <p className="truncate text-xs text-ink-tertiary">{formatDisplayName(supplier)}</p>}
+        <p className="truncate text-xs text-ink-tertiary">
           {categoryName && `${categoryName} · `}
           {ingredient.base_unit}
           {ingredient.cost_per_base_unit !== null && (
@@ -123,16 +123,16 @@ export function DraggableRecipeCard({
         </button>
       )}
       {recipe.image_url && (
-        <div className="relative size-8 shrink-0 overflow-hidden rounded-md">
+        <div className="relative size-8 shrink-0 overflow-hidden rounded-inset">
           <Image src={recipe.image_url} alt={name} fill className="object-cover" />
         </div>
       )}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
           <DisplayName name={recipe.name} className="text-sm font-medium text-ink" />
-          {isCurrentRecipe && <span className="shrink-0 text-xs font-medium text-tertiary">Current</span>}
+          {isCurrentRecipe && <span className="shrink-0 text-xs font-medium text-ink-tertiary">Current</span>}
         </div>
-        <p className="truncate text-xs text-tertiary">
+        <p className="truncate text-xs text-ink-tertiary">
           {recipe.yield_quantity} {recipe.yield_unit}
           {outletNames.length > 0 && ` · ${outletNames.join(', ')}`}
           {categoryNames.length > 0 && ` · ${categoryNames.join(', ')}`}
@@ -155,7 +155,7 @@ export function LibrarySkeleton() {
   return (
     <div className="space-y-2">
       {[1, 2, 3, 4].map((i) => (
-        <div key={i} className="rounded-lg p-3 hairline">
+        <div key={i} className="rounded-card p-3 hairline">
           <Skeleton className="mb-2 h-5 w-3/4" />
           <Skeleton className="h-4 w-1/2" />
         </div>

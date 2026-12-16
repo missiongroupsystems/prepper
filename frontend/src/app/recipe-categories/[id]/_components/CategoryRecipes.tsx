@@ -77,7 +77,7 @@ export function CategoryRecipes({ categoryId, categoryName, links, recipes }: Ca
   return (
     <section className="flex flex-col gap-3" aria-labelledby="category-recipes">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="category-recipes" className="text-lg">
+        <h2 id="category-recipes" className="text-title-sm">
           Dishes
         </h2>
         {links.length > 0 && addButton}

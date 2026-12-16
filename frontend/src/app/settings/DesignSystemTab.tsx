@@ -8,7 +8,7 @@ export function DesignSystemTab() {
     <div className="flex flex-col gap-6">
       <TabHeader
         title="Mission Recipes design system"
-        description="Tokens, themes, type and brand — aligned with Mission Workforce."
+        description="Tokens, themes, type and brand — aligned with Mission Sourcing."
         actions={<ThemeToggle />}
       />
       <div>

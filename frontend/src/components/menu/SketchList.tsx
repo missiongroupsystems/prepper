@@ -61,7 +61,7 @@ export function SketchList({
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: SKELETON_CARDS }).map((_, i) => (
-            <Skeleton key={i} className="h-28 rounded-lg" />
+            <Skeleton key={i} className="h-28 rounded-card" />
           ))}
         </div>
       ) : !sketches || sketches.length === 0 ? (
@@ -79,11 +79,11 @@ export function SketchList({
               <li key={sketch.id}>
                 <Card interactive className="relative flex h-full flex-col gap-3">
                   <div className="flex items-start justify-between gap-2">
-                    <h2 className="min-w-0 text-base leading-snug font-medium text-ink">
+                    <h2 className="min-w-0 text-title-sm leading-snug font-medium text-ink">
                       {/* Stretched link: the whole card opens the sketch; the kebab sits above it. */}
                       <Link
                         href={`/menu-sketch/${sketch.id}`}
-                        className="line-clamp-2 break-words after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
+                        className="line-clamp-2 break-words after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring"
                       >
                         {name}
                       </Link>

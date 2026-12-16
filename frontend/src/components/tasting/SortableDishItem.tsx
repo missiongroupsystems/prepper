@@ -44,7 +44,7 @@ export function SortableDishItem({
     <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.4 : 1 }}
-      className="rounded-lg bg-card hairline"
+      className="rounded-card bg-card hairline"
     >
       <div className="flex items-center gap-2 py-2 pr-2 pl-3">
         {isCreator && (
@@ -53,7 +53,7 @@ export function SortableDishItem({
             {...attributes}
             {...listeners}
             aria-label={`Reorder ${name}`}
-            className="-ml-1 flex size-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-tertiary hover:bg-surface-hover hover:text-ink active:cursor-grabbing max-sm:size-11"
+            className="-ml-1 flex size-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-inset text-ink-tertiary hover:bg-surface-hover hover:text-ink active:cursor-grabbing max-sm:size-11"
           >
             <GripVertical className="size-4" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -62,9 +62,9 @@ export function SortableDishItem({
           {isReviewed ? (
             <CheckCircle className="size-5 shrink-0 text-success" strokeWidth={1.5} aria-label="You reviewed this" />
           ) : (
-            <span className="size-5 shrink-0 rounded-full border-[1.5px] border-line" aria-label="Not reviewed by you" role="img" />
+            <span className="size-5 shrink-0 rounded-full border-[1.5px] border-border" aria-label="Not reviewed by you" role="img" />
           )}
-          <span className="line-clamp-2 min-w-0 text-[15px] font-medium text-ink">{name}</span>
+          <span className="line-clamp-2 min-w-0 text-title-sm font-medium text-ink">{name}</span>
         </div>
         <Button
           variant="ghost"

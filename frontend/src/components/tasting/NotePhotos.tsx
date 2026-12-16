@@ -24,7 +24,7 @@ export function NotePhotos({ noteId, useNoteImages }: { noteId: number; useNoteI
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="-ml-1 flex min-h-9 items-center gap-1 self-start rounded-md px-1 text-sm text-muted-foreground transition-colors hover:text-ink max-sm:min-h-11"
+        className="-ml-1 flex min-h-9 items-center gap-1 self-start rounded-inset px-1 text-sm text-muted-foreground transition-colors hover:text-ink max-sm:min-h-11"
       >
         <ChevronRight className={cn('size-4 transition-transform', isOpen && 'rotate-90')} strokeWidth={1.5} aria-hidden="true" />
         Photos
@@ -41,7 +41,7 @@ export function NotePhotos({ noteId, useNoteImages }: { noteId: number; useNoteI
                   href={image.image_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="aspect-square overflow-hidden rounded-md bg-surface-sunken focus-visible:outline-2 focus-visible:outline-ring"
+                  className="aspect-square overflow-hidden rounded-inset bg-surface-sunken focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <Image
                     src={image.image_url}

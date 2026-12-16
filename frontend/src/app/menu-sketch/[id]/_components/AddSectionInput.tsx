@@ -18,7 +18,7 @@ export function AddSectionInput({ sketchId, nextOrderNo }: { sketchId: number; n
   };
 
   return (
-    <div className="flex items-center gap-2 border-t border-dashed border-line pt-6">
+    <div className="flex items-center gap-2 border-t border-dashed border-border pt-6">
       <Input
         aria-label="New section name"
         value={newSectionName}

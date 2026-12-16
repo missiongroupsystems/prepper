@@ -39,7 +39,7 @@ export function OverlayHeader({
         )}
       </div>
       {onClose && (
-        <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close" className="-mt-1 -mr-2 text-tertiary">
+        <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close" className="-mt-1 -mr-2 text-ink-tertiary">
           <X className="size-4" strokeWidth={1.5} aria-hidden="true" />
         </Button>
       )}
@@ -50,6 +50,6 @@ export function OverlayHeader({
 /** The action bar pinned under the scroll area: right-aligned buttons with a 2-unit gap. */
 export function OverlayFooter({ children }: { children: ReactNode }) {
   return (
-    <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-line bg-card px-6 py-4">{children}</div>
+    <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-border bg-card px-6 py-4">{children}</div>
   );
 }

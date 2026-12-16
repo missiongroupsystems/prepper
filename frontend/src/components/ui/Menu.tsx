@@ -166,7 +166,7 @@ export function Menu({
             // Computed offsets from the trigger's rectangle — the one thing a utility cannot say.
             style={placement ?? undefined}
             className={cn(
-              'animate-pop-in fixed z-60 min-w-44 overflow-hidden rounded-lg bg-popover p-1 shadow-pop hairline',
+              'animate-pop-in fixed z-60 min-w-44 overflow-hidden rounded-card border bg-popover p-1 shadow-[var(--shadow-popover)]',
               !placement && 'invisible'
             )}
           >
@@ -179,9 +179,9 @@ export function Menu({
 }
 
 const itemClasses =
-  'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm text-ink outline-none ' +
+  'flex w-full items-center gap-2.5 rounded-inset px-2.5 py-2 text-left text-sm text-ink outline-none ' +
   'transition-colors duration-(--dur-quick) hover:bg-surface-hover focus-visible:bg-surface-hover ' +
-  'aria-disabled:cursor-not-allowed aria-disabled:text-disabled aria-disabled:hover:bg-transparent';
+  'aria-disabled:cursor-not-allowed aria-disabled:text-ink-tertiary aria-disabled:hover:bg-transparent';
 
 export function MenuItem({
   onSelect,
@@ -199,7 +199,7 @@ export function MenuItem({
   icon?: ComponentType<{ className?: string; strokeWidth?: number; 'aria-hidden'?: 'true' }>;
   children: ReactNode;
 }) {
-  const tone = danger ? 'text-danger hover:bg-danger-subtle focus-visible:bg-danger-subtle' : '';
+  const tone = danger ? 'text-error hover:bg-error-tint focus-visible:bg-error-tint' : '';
   const content = (
     <>
       {Icon && <Icon className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />}
@@ -255,5 +255,5 @@ export function MenuRadioItem({
 }
 
 export function MenuSeparator() {
-  return <div role="separator" className="my-1 border-t border-line" />;
+  return <div role="separator" className="my-1 border-t border-border" />;
 }

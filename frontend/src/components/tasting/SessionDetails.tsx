@@ -15,7 +15,7 @@ import { formatLongDate, formatTimeOfDay, parseDateTimeComponents, toOffsetDateT
 function Field({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
   return (
     <div className={wide ? 'flex flex-col gap-1.5 sm:col-span-2' : 'flex flex-col gap-1.5'}>
-      <dt className="text-[13px] font-medium text-muted-foreground">{label}</dt>
+      <dt className="text-meta font-medium text-muted-foreground">{label}</dt>
       <dd className="text-sm text-ink">{children}</dd>
     </div>
   );
@@ -114,9 +114,9 @@ export function SessionDetails({ session, isCreator, onUpdate }: SessionDetailsP
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {participants.map((p) => (
-                <Badge key={p.user_id} className="text-[13px]">
+                <Badge key={p.user_id} className="text-meta">
                   {p.username || p.email}
-                  {p.user_id === session.creator_id && <span className="ml-1 text-tertiary">(organiser)</span>}
+                  {p.user_id === session.creator_id && <span className="ml-1 text-ink-tertiary">(organiser)</span>}
                 </Badge>
               ))}
             </div>

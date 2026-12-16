@@ -145,8 +145,8 @@ export function ImageUploadPreview({
           onDragLeave={(e) => { e.preventDefault(); setIsDragging(false); }}
           onDrop={async (e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); if (e.dataTransfer.files.length) await handleFiles(e.dataTransfer.files); }}
           className={cn(
-            'flex w-full flex-col items-center gap-2 rounded-lg border border-dashed p-5 text-center text-sm text-muted-foreground transition-colors hover:border-hairline-strong disabled:cursor-not-allowed disabled:opacity-50',
-            isDragging ? 'border-info bg-info-subtle' : 'border-line'
+            'flex w-full flex-col items-center gap-2 rounded-card border border-dashed p-5 text-center text-sm text-muted-foreground transition-colors hover:border-border-strong disabled:cursor-not-allowed disabled:opacity-50',
+            isDragging ? 'border-info bg-info-tint' : 'border-border'
           )}
         >
           {isProcessing ? <Spinner className="size-5" /> : <Upload className="size-5" strokeWidth={1.5} aria-hidden="true" />}
@@ -191,7 +191,7 @@ export function ImageUploadPreview({
 function PhotoGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-[13px] font-medium text-muted-foreground tabular-nums">{title}</p>
+      <p className="text-meta font-medium text-muted-foreground tabular-nums">{title}</p>
       <div className={PHOTO_GRID}>{children}</div>
     </div>
   );
@@ -199,14 +199,14 @@ function PhotoGroup({ title, children }: { title: string; children: ReactNode })
 
 function PhotoTile({ src, alt, onRemove, disabled }: { src: string; alt: string; onRemove: () => void; disabled?: boolean }) {
   return (
-    <div className="relative aspect-square overflow-hidden rounded-md bg-surface-sunken">
+    <div className="relative aspect-square overflow-hidden rounded-inset bg-surface-sunken">
       <img src={src} alt={alt} className="size-full object-cover" />
       <button
         type="button"
         onClick={onRemove}
         disabled={disabled}
         aria-label={`Remove ${alt.toLowerCase()}`}
-        className="absolute top-1 right-1 flex size-8 items-center justify-center rounded-full bg-card/90 text-ink shadow-pop transition-colors hover:bg-card max-sm:size-10"
+        className="absolute top-1 right-1 flex size-8 items-center justify-center rounded-full bg-card/90 text-ink shadow-[var(--shadow-popover)] transition-colors hover:bg-card max-sm:size-10"
       >
         <X className="size-4" strokeWidth={1.5} aria-hidden="true" />
       </button>

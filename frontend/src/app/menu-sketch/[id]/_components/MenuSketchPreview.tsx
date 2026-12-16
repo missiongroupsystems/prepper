@@ -49,10 +49,10 @@ function DishPreviewCell({
             ))}
           </div>
         )}
-        <div className="flex shrink-0 items-baseline gap-3 text-right text-[13px] tnum">
+        <div className="flex shrink-0 items-baseline gap-3 text-right text-meta tnum">
           <span className="w-16 text-ink">{formatMoney(item.sales_price)}</span>
           {display.cost && <span className="w-16 text-muted-foreground">{formatMoney(item.cost_price)}</span>}
-          {display.costMargins && <span className="w-14 text-tertiary">{previewCostPercent(item)}</span>}
+          {display.costMargins && <span className="w-14 text-ink-tertiary">{previewCostPercent(item)}</span>}
         </div>
       </div>
 
@@ -72,7 +72,7 @@ function DishPreviewCell({
               className={cn(
                 countPillClasses,
                 item.tasting_notes.length > 0 || showFeedback
-                  ? 'bg-info-subtle text-info'
+                  ? 'bg-info-tint text-info'
                   : 'bg-surface-sunken text-muted-foreground'
               )}
             >
@@ -88,7 +88,7 @@ function DishPreviewCell({
               title="Comments"
               className={cn(
                 countPillClasses,
-                commentCount > 0 ? 'bg-warning-subtle text-warning' : 'bg-surface-sunken text-muted-foreground'
+                commentCount > 0 ? 'bg-warning-tint text-warning' : 'bg-surface-sunken text-muted-foreground'
               )}
             >
               <MessageSquare className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -140,12 +140,12 @@ export function MenuSketchPreview({
 }) {
   return (
     <div className="flex flex-col gap-8 text-sm">
-      {name && <h2 className="text-center text-2xl font-medium tracking-[-0.015em] text-ink">{name}</h2>}
+      {name && <h2 className="text-center text-display font-medium tracking-[-0.015em] text-ink">{name}</h2>}
       {sections.map((section) => {
         const items = itemsBySection[section.id] ?? [];
         const rows = chunk(items, PREVIEW_COLUMNS);
         return (
-          <div key={section.id} className="overflow-hidden rounded-lg bg-card hairline">
+          <div key={section.id} className="overflow-hidden rounded-card bg-card hairline">
             <div className="bg-surface-sunken px-5 py-3 text-center text-base font-medium text-ink">
               {section.name || 'Unnamed section'}
             </div>
@@ -164,7 +164,7 @@ export function MenuSketchPreview({
             </div>
 
             {rows.length === 0 && (
-              <div className="px-5 py-5 text-center text-[13px] text-tertiary hairline-t">No dishes</div>
+              <div className="px-5 py-5 text-center text-meta text-ink-tertiary hairline-t">No dishes</div>
             )}
 
             {rows.map(([d1, d2], ri) => (

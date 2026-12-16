@@ -39,7 +39,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Theme"
       onKeyDown={onKeyDown}
-      className={cn('inline-flex rounded-pill bg-surface-sunken p-0.5', className)}
+      className={cn('inline-flex rounded-full bg-surface-sunken p-0.5', className)}
     >
       {THEME_CHOICES.map((id) => {
         const { label, icon: Icon } = OPTIONS[id];
@@ -54,8 +54,8 @@ export function ThemeToggle({ className }: { className?: string }) {
             tabIndex={isChosen ? 0 : -1}
             onClick={() => setChoice(id)}
             className={cn(
-              'inline-flex h-8 items-center gap-1.5 rounded-pill px-3 text-xs font-medium transition-colors duration-(--dur-quick)',
-              isChosen ? 'bg-card text-foreground shadow-card' : 'text-tertiary hover:text-foreground'
+              'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors duration-(--dur-quick)',
+              isChosen ? 'bg-card text-foreground shadow-sm' : 'text-ink-tertiary hover:text-foreground'
             )}
           >
             <Icon className="size-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />

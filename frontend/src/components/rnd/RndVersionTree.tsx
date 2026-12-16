@@ -30,8 +30,8 @@ const VersionNode = memo(({ data }: NodeProps<VersionNodeType>) => {
     <div
       style={{ width: VERSION_NODE_WIDTH }}
       className={cn(
-        'flex cursor-pointer flex-col gap-1.5 rounded-lg bg-card p-4 transition-colors duration-(--dur-quick)',
-        isCurrentRecipe ? 'border border-accent' : 'hairline hover:border-hairline-strong'
+        'flex cursor-pointer flex-col gap-1.5 rounded-card bg-card p-4 transition-colors duration-(--dur-quick)',
+        isCurrentRecipe ? 'border border-primary' : 'hairline hover:border-border-strong'
       )}
     >
       <Handle type="target" position={Position.Left} className={HANDLE_CLASSES} />
@@ -52,7 +52,7 @@ const VersionNode = memo(({ data }: NodeProps<VersionNodeType>) => {
         {isCurrentRecipe && <Badge variant="info">Current</Badge>}
       </div>
       {recipe.created_by && (
-        <p className="flex items-center gap-1 text-[13px] text-tertiary">
+        <p className="flex items-center gap-1 text-meta text-ink-tertiary">
           <User className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
           {recipe.created_by}
         </p>
@@ -100,7 +100,7 @@ export function RndVersionTree({ recipeId, versions, isLoading, error }: RndVers
       <div role="status" aria-label="Loading" className="flex flex-wrap items-center gap-6 p-8">
         {Array.from({ length: SKELETON_NODE_COUNT }, (_, i) => (
           <div key={i} style={{ width: VERSION_NODE_WIDTH }}>
-            <Skeleton className="h-28 rounded-lg" />
+            <Skeleton className="h-28 rounded-card" />
           </div>
         ))}
       </div>

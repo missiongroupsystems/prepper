@@ -26,13 +26,13 @@ export function EmptyState({
     <div
       className={cn(
         'flex flex-col items-center gap-2 text-center',
-        bare ? 'px-4 py-10' : 'rounded-lg bg-card p-10 hairline',
+        bare ? 'px-4 py-10' : 'rounded-card border bg-card p-10',
         className
       )}
     >
-      {Icon && <Icon className="mb-1 size-9 text-placeholder" strokeWidth={1.25} aria-hidden="true" />}
+      {Icon && <Icon className="mb-1 size-9 text-ink-tertiary" strokeWidth={1.25} aria-hidden="true" />}
       <p className="text-base font-medium text-ink">{title}</p>
-      {description && <p className="max-w-[42ch] text-sm text-tertiary">{description}</p>}
+      {description && <p className="max-w-[42ch] text-sm text-ink-tertiary">{description}</p>}
       {action && <div className="mt-3 flex items-center gap-2">{action}</div>}
     </div>
   );

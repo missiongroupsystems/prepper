@@ -28,7 +28,7 @@ export function TastingHistory({ tastingNotes, tastingSummary }: TastingHistoryP
       {tastingNotes && tastingNotes.length > 0 ? (
         <ul className="flex flex-col gap-2">
           {tastingNotes.map((note) => (
-            <li key={note.id} className="flex flex-col gap-1.5 rounded-md bg-surface-sunken p-3">
+            <li key={note.id} className="flex flex-col gap-1.5 rounded-inset bg-surface-sunken p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <Link href={`/tastings/${note.session_id}`} className="text-sm font-medium text-ink hover:underline">
                   {note.session_name}

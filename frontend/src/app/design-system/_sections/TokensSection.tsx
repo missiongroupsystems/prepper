@@ -5,32 +5,29 @@ type Swatch = { token: string; label: string; utility: string };
 const SURFACES: Swatch[] = [
   { token: '--background', label: 'Canvas', utility: 'bg-background' },
   { token: '--card', label: 'Panel / card', utility: 'bg-card' },
-  { token: '--surface-sunken', label: 'Sunken', utility: 'bg-surface-sunken · bg-muted · bg-secondary' },
-  { token: '--surface-hover', label: 'Hover', utility: 'bg-surface-hover' },
-  { token: '--surface-active', label: 'Active', utility: 'bg-surface-active' },
+  { token: '--surface-sunken', label: 'Sunken', utility: 'bg-surface-sunken' },
+  { token: '--surface-hover', label: 'Hover · filled field', utility: 'bg-surface-hover · bg-accent' },
   { token: '--surface-selected', label: 'Selected', utility: 'bg-surface-selected' },
+  { token: '--sidebar', label: 'Sidebar', utility: 'bg-sidebar' },
 ];
 
 const TEXT: Swatch[] = [
   { token: '--ink', label: 'Ink', utility: 'text-foreground · text-ink' },
-  { token: '--muted-deep', label: 'Muted deep', utility: 'text-muted-foreground · text-muted-deep' },
-  { token: '--muted', label: 'Muted', utility: 'text-tertiary' },
-  { token: '--faded', label: 'Faded (disabled)', utility: 'text-disabled · text-faded' },
-  { token: '--placeholder', label: 'Placeholder', utility: 'text-placeholder' },
+  { token: '--ink-secondary', label: 'Secondary', utility: 'text-ink-secondary · text-muted-foreground' },
+  { token: '--ink-tertiary', label: 'Tertiary', utility: 'text-ink-tertiary' },
 ];
 
-const LINES_AND_ACCENT: Swatch[] = [
-  { token: '--line', label: 'Line', utility: 'border-line' },
-  { token: '--hairline', label: 'Hairline', utility: 'border-border · hairline' },
-  { token: '--hairline-strong', label: 'Hairline strong', utility: 'border-hairline-strong' },
-  { token: '--input', label: 'Control border', utility: 'border-input · border-control' },
-  { token: '--accent', label: 'Accent (forest)', utility: 'bg-primary · bg-accent · text-accent' },
-  { token: '--accent-press', label: 'Accent press', utility: 'bg-accent-press' },
-  { token: '--accent-soft', label: 'Accent soft', utility: 'bg-accent-soft' },
+const LINES_AND_BRAND: Swatch[] = [
+  { token: '--border', label: 'Border', utility: 'border-border' },
+  { token: '--border-strong', label: 'Border strong', utility: 'border-border-strong' },
+  { token: '--brand', label: 'Brand (ink)', utility: 'bg-primary · bg-brand' },
+  { token: '--brand-strong', label: 'Brand strong', utility: 'bg-brand-strong' },
+  { token: '--brand-tint', label: 'Brand tint', utility: 'bg-brand-tint' },
+  { token: '--control-off', label: 'Control off', utility: 'bg-control-off' },
   { token: '--ring', label: 'Focus ring', utility: 'ring-ring' },
 ];
 
-const SEMANTIC = ['success', 'warning', 'info', 'danger'] as const;
+const SEMANTIC = ['success', 'warning', 'info', 'error'] as const;
 
 const STATUS = [
   { className: 'status-draft', label: 'Draft' },
@@ -42,11 +39,13 @@ const STATUS = [
 ] as const;
 
 const RADII = [
-  { utility: 'rounded-sm', size: '6px' },
-  { utility: 'rounded-md', size: '8px' },
-  { utility: 'rounded-lg', size: '12px' },
-  { utility: 'rounded-xl', size: '16px' },
-  { utility: 'rounded-pill', size: '999px' },
+  { utility: 'rounded-mark', size: '4px' },
+  { utility: 'rounded-item', size: '6px' },
+  { utility: 'rounded-inset', size: '8px' },
+  { utility: 'rounded-control', size: '10px' },
+  { utility: 'rounded-card', size: '12px' },
+  { utility: 'rounded-sheet', size: '16px' },
+  { utility: 'rounded-full', size: 'pill' },
 ] as const;
 
 function SwatchList({ items }: { items: Swatch[] }) {
@@ -70,8 +69,8 @@ export function TokensSection() {
         <SwatchList items={TEXT} />
       </Subsection>
 
-      <Subsection title="Lines and accent — the accent is the only brand colour">
-        <SwatchList items={LINES_AND_ACCENT} />
+      <Subsection title="Lines and brand — monochrome ink; colour is kept for state">
+        <SwatchList items={LINES_AND_BRAND} />
       </Subsection>
 
       <Subsection title="Semantic — never signal state with colour alone">
@@ -79,7 +78,7 @@ export function TokensSection() {
           {SEMANTIC.map((name) => (
             <div key={name} className="flex flex-col gap-2">
               <TokenSwatch token={`--${name}`} label={name} utility={`text-${name}`} />
-              <TokenSwatch token={`--${name}-subtle`} label={`${name} subtle`} utility={`bg-${name}-subtle`} />
+              <TokenSwatch token={`--${name}-tint`} label={`${name} tint`} utility={`bg-${name}-tint`} />
             </div>
           ))}
         </SwatchGrid>
@@ -90,7 +89,7 @@ export function TokensSection() {
           {STATUS.map(({ className, label }) => (
             <span
               key={className}
-              className={`${className} inline-flex items-center rounded-pill px-2 py-0.5 text-xs font-medium`}
+              className={`${className} inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium`}
             >
               {label}
             </span>
@@ -112,13 +111,13 @@ export function TokensSection() {
         </div>
       </Subsection>
 
-      <Subsection title="Radius — inputs 8, cards 12, floating panels 16, chips pill">
+      <Subsection title="Radius roles — fields 10, cards 12, floating panels 16, buttons and badges pill">
         <div className="flex flex-wrap gap-6">
           {RADII.map(({ utility, size }) => (
             <div key={utility} className="flex flex-col items-center gap-2">
               <div className={`size-16 border border-border bg-surface-sunken ${utility}`} />
               <span className="font-mono text-xs text-muted-foreground">{utility}</span>
-              <span className="text-xs text-tertiary tnum">{size}</span>
+              <span className="text-xs text-ink-tertiary tnum">{size}</span>
             </div>
           ))}
         </div>

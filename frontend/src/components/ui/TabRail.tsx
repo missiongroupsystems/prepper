@@ -10,6 +10,12 @@
  *   because announcing a tablist would promise in-place panel swapping.
  * - Otherwise it swaps in place: `role="tablist"`, one tab stop, Left/Right/Home/End move the
  *   selection and call `onSelect`. Give each item a `panelId` to wire `aria-controls`.
+ *
+ * The rail never shows a scrollbar. The hairline is an inset shadow painted under the tabs, and the
+ * active tab's 2px underline sits inside the row. Pulling the underline over a border with `-mb-px`
+ * hung each tab a pixel past an `overflow-x-auto` row, which made the row scrollable and drew a
+ * scrollbar under the tabs (Dani, 16 Dec 2026; the same fix as Mission Sourcing's `TabBar`). A rail
+ * too narrow for its tabs still scrolls sideways, with the bar hidden (`no-scrollbar`).
  */
 import type { KeyboardEvent } from 'react';
 import Link from 'next/link';
@@ -25,11 +31,15 @@ export interface TabRailItem {
 
 function tabClasses(isActive: boolean) {
   return cn(
-    '-mb-px border-b-2 px-3 py-2 text-sm whitespace-nowrap transition-colors duration-(--dur-quick)',
+    'shrink-0 border-b-2 px-3 py-2 text-sm whitespace-nowrap transition-colors duration-(--dur-quick)',
     'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
-    isActive ? 'border-accent font-medium text-ink' : 'border-transparent text-muted-foreground hover:text-ink'
+    isActive ? 'border-primary font-medium text-ink' : 'border-transparent text-muted-foreground hover:text-ink'
   );
 }
+
+/** The row: scrolls sideways when the tabs don't fit, never shows a bar, nothing hangs past it. */
+export const TAB_RAIL_CLASSES =
+  'no-scrollbar flex gap-1 overflow-x-auto overflow-y-hidden shadow-[inset_0_-1px_0_hsl(var(--border))]';
 
 const STEPS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 
@@ -47,7 +57,7 @@ export function TabRail({
   onSelect?: (id: string) => void;
   className?: string;
 }) {
-  const railClasses = cn('flex gap-1 overflow-x-auto border-b border-hairline', className);
+  const railClasses = cn(TAB_RAIL_CLASSES, className);
 
   if (items.every((item) => item.href)) {
     return (

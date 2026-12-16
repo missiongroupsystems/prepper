@@ -82,7 +82,7 @@ export function EditorHeader({
                 if (e.key === 'Escape') onNameChange(savedName);
               }}
               placeholder="Untitled"
-              className={cn(inlineFieldClasses, 'mx-0 h-10 text-[22px] leading-tight font-medium sm:text-[25px]')}
+              className={cn(inlineFieldClasses, 'mx-0 h-10 text-display leading-tight font-medium sm:text-display')}
             />
           </h1>
           <Badge className="tnum">v{version}</Badge>
@@ -110,9 +110,9 @@ export function EditorHeader({
                 Display
               </Button>
               {showDisplayMenu && (
-                <div className="absolute right-0 top-full z-50 mt-1 flex w-48 flex-col gap-1 rounded-lg bg-popover p-2 shadow-pop hairline">
+                <div className="absolute right-0 top-full z-50 mt-1 flex w-48 flex-col gap-1 rounded-card bg-popover p-2 shadow-[var(--shadow-popover)] hairline">
                   {(Object.keys(displayOptions) as (keyof DisplayOptions)[]).map((key) => (
-                    <div key={key} className="rounded-md px-2 py-1 hover:bg-surface-hover">
+                    <div key={key} className="rounded-inset px-2 py-1 hover:bg-surface-hover">
                       <Checkbox
                         label={DISPLAY_OPTION_LABELS[key]}
                         checked={displayOptions[key]}
@@ -148,7 +148,7 @@ export function EditorHeader({
             aria-pressed={showComments}
             aria-label="Comments panel"
             title="Comments panel"
-            className={cn(showComments && 'bg-surface-active')}
+            className={cn(showComments && 'bg-surface-selected')}
           >
             <MessageSquare {...ICON_PROPS} />
           </Button>

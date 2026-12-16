@@ -46,8 +46,8 @@ export function SidePanel({ open, onClose, title, description, size = 'md', foot
           aria-describedby={description ? descriptionId : undefined}
           tabIndex={-1}
           className={cn(
-            'animate-slide-in-right absolute inset-y-0 right-0 flex w-full flex-col border-l border-line bg-card shadow-pop outline-none',
-            size === 'lg' ? 'sm:max-w-[44rem]' : 'sm:max-w-[36rem]'
+            'animate-slide-in-right absolute inset-y-2 right-2 flex w-[calc(100%-1rem)] flex-col overflow-hidden rounded-sheet border bg-popover shadow-[var(--shadow-drawer)] outline-none',
+            size === 'lg' ? 'sm:max-w-[44rem]' : 'sm:max-w-[33.75rem]'
           )}
         >
           <OverlayHeader
@@ -56,7 +56,7 @@ export function SidePanel({ open, onClose, title, description, size = 'md', foot
             titleId={titleId}
             descriptionId={descriptionId}
             onClose={onClose}
-            className="border-b border-line px-6 py-4"
+            className="border-b border-border px-6 py-4"
             titleClassName="text-base"
           />
           <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>

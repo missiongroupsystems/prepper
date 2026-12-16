@@ -278,14 +278,14 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           controlClasses,
           controlHeight,
           'flex items-center gap-2 pr-2.5 text-left',
-          open && 'border-ink',
+          open && 'bg-surface-selected',
           className
         )}
       >
-        <span className={cn('min-w-0 flex-1 truncate', (!selected || selected.value === '') && 'text-placeholder')}>
+        <span className={cn('min-w-0 flex-1 truncate', (!selected || selected.value === '') && 'text-ink-tertiary')}>
           {selected?.label ?? ''}
         </span>
-        <ChevronsUpDown className="size-3.5 shrink-0 text-tertiary" strokeWidth={1.5} aria-hidden="true" />
+        <ChevronsUpDown className="size-3.5 shrink-0 text-ink-tertiary" strokeWidth={1.5} aria-hidden="true" />
       </button>
 
       {open && (asSheet || placement) && (

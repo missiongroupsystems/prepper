@@ -81,13 +81,13 @@ export function Instructions({ recipe, canEdit }: InstructionsProps) {
   return (
     <div>
       {/* Tab Toggle */}
-      <div className="mb-4 flex gap-1 rounded-lg bg-secondary p-1">
+      <div className="mb-4 flex gap-1 rounded-card bg-secondary p-1">
         <button
           onClick={() => setInstructionsTab('freeform')}
           className={cn(
-            'flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors',
+            'flex-1 rounded-inset px-4 py-2 text-sm font-medium transition-colors',
             instructionsTab === 'freeform'
-              ? 'bg-card text-foreground shadow-elevation-1'
+              ? 'bg-card text-foreground shadow-sm'
               : 'text-muted-foreground hover:text-foreground'
           )}
         >
@@ -96,9 +96,9 @@ export function Instructions({ recipe, canEdit }: InstructionsProps) {
         <button
           onClick={() => setInstructionsTab('steps')}
           className={cn(
-            'flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors',
+            'flex-1 rounded-inset px-4 py-2 text-sm font-medium transition-colors',
             instructionsTab === 'steps'
-              ? 'bg-card text-foreground shadow-elevation-1'
+              ? 'bg-card text-foreground shadow-sm'
               : 'text-muted-foreground hover:text-foreground'
           )}
         >

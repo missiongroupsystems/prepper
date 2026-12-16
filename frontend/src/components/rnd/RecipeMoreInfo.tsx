@@ -13,7 +13,7 @@ import { CollapsibleSection } from './CollapsibleSection';
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <h3 className="text-[15px] font-medium text-ink">{title}</h3>
+      <h3 className="text-title-sm font-medium text-ink">{title}</h3>
       {children}
     </div>
   );
@@ -49,7 +49,7 @@ export function RecipeMoreInfo({ recipe, ingredients, costing, subRecipes, recip
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <Group title="Ingredients">
             {ingredients && ingredients.length > 0 ? (
-              <ul className="divide-y divide-line">
+              <ul className="divide-y divide-border">
                 {ingredients.map((ri) => {
                   const { code, name } = ri.ingredient
                     ? displayNameParts(ri.ingredient.name)
@@ -64,7 +64,7 @@ export function RecipeMoreInfo({ recipe, ingredients, costing, subRecipes, recip
 
           <Group title="Sub-recipes">
             {subRecipes && subRecipes.length > 0 ? (
-              <ul className="divide-y divide-line">
+              <ul className="divide-y divide-border">
                 {[...subRecipes]
                   .sort((a, b) => a.position - b.position)
                   .map((sr) => {
@@ -85,7 +85,7 @@ export function RecipeMoreInfo({ recipe, ingredients, costing, subRecipes, recip
 
           <Group title="Costing">
             {costing ? (
-              <ul className="divide-y divide-line">
+              <ul className="divide-y divide-border">
                 <Row label="Batch cost" value={formatCurrency(costing.total_batch_cost)} />
                 <Row
                   label="Cost per portion"
@@ -108,7 +108,7 @@ export function RecipeMoreInfo({ recipe, ingredients, costing, subRecipes, recip
           </Group>
         </div>
 
-        <div className="border-t border-line pt-6">
+        <div className="border-t border-border pt-6">
           <Group title="Method">
             {steps.length > 0 ? (
               <ol className="flex flex-col gap-4">

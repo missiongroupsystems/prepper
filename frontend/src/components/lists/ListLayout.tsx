@@ -22,7 +22,7 @@ export function TabHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
       <div className="flex min-w-0 flex-col gap-1">
-        <h2 className="text-lg leading-tight">{title}</h2>
+        <h2 className="text-title-sm leading-tight">{title}</h2>
         {description && <p className="max-w-[60ch] text-sm text-muted-foreground">{description}</p>}
       </div>
       {actions && <div className="flex min-w-0 flex-wrap items-center gap-2">{actions}</div>}
@@ -52,7 +52,7 @@ export function ListStack({ className, children }: { className?: string; childre
 
 export function ListSkeleton({ view }: { view: 'grid' | 'list' }) {
   const items = Array.from({ length: SKELETON_COUNT }, (_, i) => (
-    <Skeleton key={i} className={view === 'grid' ? 'h-32 rounded-lg' : 'h-16 rounded-lg'} />
+    <Skeleton key={i} className={view === 'grid' ? 'h-32 rounded-card' : 'h-16 rounded-card'} />
   ));
   return (
     <div role="status" aria-label="Loading">
@@ -63,7 +63,7 @@ export function ListSkeleton({ view }: { view: 'grid' | 'list' }) {
 
 export function ListError({ children }: { children: ReactNode }) {
   return (
-    <div role="alert" className="rounded-lg bg-danger-subtle p-4 text-sm text-danger">
+    <div role="alert" className="rounded-card bg-error-tint p-4 text-sm text-error">
       {children}
     </div>
   );
@@ -81,9 +81,9 @@ export function ListGroup({
 }) {
   return (
     <section className="flex flex-col gap-3">
-      <h3 className="flex items-baseline gap-2 border-b border-line pb-2 text-base">
+      <h3 className="flex items-baseline gap-2 border-b border-border pb-2 text-title-sm">
         {title}
-        {count !== undefined && <span className="text-sm text-tertiary tabular-nums">{count}</span>}
+        {count !== undefined && <span className="text-sm text-ink-tertiary tabular-nums">{count}</span>}
       </h3>
       {children}
     </section>

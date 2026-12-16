@@ -20,7 +20,7 @@ export const DECISION_OPTIONS = [
 export function DecisionBadge({ decision }: { decision: TastingDecision }) {
   const { label, icon: Icon, badgeVariant } = DECISION_CONFIG[decision];
   return (
-    <Badge variant={badgeVariant} className="gap-1 text-[13px]">
+    <Badge variant={badgeVariant} className="gap-1 text-meta">
       <Icon className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
       {label}
     </Badge>

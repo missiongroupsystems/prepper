@@ -17,20 +17,20 @@ interface DishFeedbackModalProps {
 export function DishFeedbackModal({ dishName, notes, onClose }: DishFeedbackModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
-      <div className="absolute inset-0 bg-[var(--color-scrim)]" onClick={onClose} />
+      <div className="absolute inset-0 bg-scrim" onClick={onClose} />
 
-      <div className="relative z-10 flex max-h-[80vh] w-full max-w-md flex-col rounded-2xl border border-border bg-card shadow-elevation-3">
+      <div className="relative z-10 flex max-h-[80vh] w-full max-w-md flex-col rounded-sheet border border-border bg-card shadow-xl">
         {/* Header */}
         <div className="shrink-0 flex items-center justify-between border-b border-border px-4 py-3">
           <div>
-            <h3 className="text-sm font-medium text-foreground truncate pr-4">
+            <h3 className="text-title-sm font-medium text-foreground truncate pr-4">
               {dishName || 'Unnamed dish'}
             </h3>
-            <p className="text-[11px] text-muted-foreground">Tasting feedback</p>
+            <p className="text-figure-xs text-muted-foreground">Tasting feedback</p>
           </div>
           <button
             onClick={onClose}
-            className="rounded p-1 text-muted-foreground hover:text-foreground"
+            className="rounded-mark p-1 text-muted-foreground hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
@@ -44,7 +44,7 @@ export function DishFeedbackModal({ dishName, notes, onClose }: DishFeedbackModa
           {notes.map((note) => (
             <div
               key={note.id}
-              className="rounded-md border border-border bg-background p-3 space-y-2"
+              className="rounded-inset border border-border bg-background p-3 space-y-2"
             >
               {/* Meta row */}
               <div className="flex items-start justify-between gap-2">
@@ -53,7 +53,7 @@ export function DishFeedbackModal({ dishName, notes, onClose }: DishFeedbackModa
                     {note.taster_name ?? 'Anonymous'}
                   </p>
                   {note.session_name && (
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="text-label text-muted-foreground">
                       {note.session_name}
                       {note.session_date ? ` · ${formatDate(note.session_date)}` : ''}
                     </p>
@@ -61,17 +61,17 @@ export function DishFeedbackModal({ dishName, notes, onClose }: DishFeedbackModa
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {note.overall_rating != null && (
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-label text-muted-foreground">
                       {'★'.repeat(note.overall_rating)}{'☆'.repeat(5 - note.overall_rating)}
                     </span>
                   )}
                   {note.decision && (
-                    <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
+                    <span className={`rounded-full px-1.5 py-0.5 text-label font-medium ${
                       note.decision === 'approved'
-                        ? 'bg-[var(--color-feedback-success-tint)] text-[var(--color-feedback-success)]'
+                        ? 'bg-success-tint text-success'
                         : note.decision === 'rejected'
                         ? 'bg-destructive/15 text-destructive'
-                        : 'bg-[var(--color-feedback-warning-tint)] text-[var(--color-feedback-warning)]'
+                        : 'bg-warning-tint text-warning'
                     }`}>
                       {note.decision === 'approved' ? 'Approved' : note.decision === 'rejected' ? 'Rejected' : 'Needs work'}
                     </span>

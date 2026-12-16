@@ -82,7 +82,7 @@ export function RndPipelines() {
 
   if (feedbackError) {
     return (
-      <div role="alert" className="rounded-lg bg-danger-subtle p-4 text-sm text-danger">
+      <div role="alert" className="rounded-card bg-error-tint p-4 text-sm text-error">
         Failed to load recipes. Please try again.
       </div>
     );
@@ -105,8 +105,8 @@ export function RndPipelines() {
           {[1, 2, 3].map((i) => (
             <div key={i} className="flex flex-col gap-3">
               <Skeleton className="h-10" />
-              <Skeleton className="h-44 rounded-lg" />
-              <Skeleton className="h-44 rounded-lg" />
+              <Skeleton className="h-44 rounded-card" />
+              <Skeleton className="h-44 rounded-card" />
             </div>
           ))}
         </div>

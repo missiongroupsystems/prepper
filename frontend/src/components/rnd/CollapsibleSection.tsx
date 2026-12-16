@@ -19,7 +19,7 @@ export function CollapsibleSection({ icon: Icon, title, summary, children }: Col
   const [isOpen, setIsOpen] = useState(false);
   const bodyId = useId();
   return (
-    <section className="rounded-lg bg-card hairline">
+    <section className="rounded-card bg-card hairline">
       <h2>
         <button
           type="button"
@@ -28,7 +28,7 @@ export function CollapsibleSection({ icon: Icon, title, summary, children }: Col
           aria-controls={bodyId}
           className={cn(
             'flex min-h-14 w-full items-center gap-3 px-5 py-3 text-left transition-colors hover:bg-surface-hover',
-            isOpen ? 'rounded-t-lg' : 'rounded-lg'
+            isOpen ? 'rounded-t-card' : 'rounded-card'
           )}
         >
           {Icon && <Icon className="size-5 shrink-0 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />}
@@ -42,7 +42,7 @@ export function CollapsibleSection({ icon: Icon, title, summary, children }: Col
         </button>
       </h2>
       {isOpen && (
-        <div id={bodyId} className="border-t border-line p-5">
+        <div id={bodyId} className="border-t border-border p-5">
           {children}
         </div>
       )}

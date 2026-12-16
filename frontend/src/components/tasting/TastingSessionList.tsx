@@ -42,10 +42,10 @@ function SessionGroup({
   const { userId } = useAppState();
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="flex items-center gap-2 text-base font-medium text-ink">
+      <h2 className="flex items-center gap-2 text-title-sm font-medium text-ink">
         <Icon className="size-5 text-muted-foreground" strokeWidth={1.5} aria-hidden="true" />
         {title}
-        <Badge className="text-[13px] tabular-nums">{sessions.length}</Badge>
+        <Badge className="text-meta tabular-nums">{sessions.length}</Badge>
       </h2>
       <div className={CARD_GRID}>
         {sessions.map((session) => (
@@ -87,7 +87,7 @@ export function TastingSessionList() {
 
   if (error) {
     return (
-      <div role="alert" className="rounded-lg bg-danger-subtle p-4 text-sm text-danger">
+      <div role="alert" className="rounded-card bg-error-tint p-4 text-sm text-error">
         Failed to load tasting sessions. Please try again.
       </div>
     );
@@ -110,7 +110,7 @@ export function TastingSessionList() {
       {isLoading && (
         <div className={CARD_GRID}>
           {Array.from({ length: 6 }, (_, i) => (
-            <Skeleton key={i} className="h-44 rounded-lg" />
+            <Skeleton key={i} className="h-44 rounded-card" />
           ))}
         </div>
       )}

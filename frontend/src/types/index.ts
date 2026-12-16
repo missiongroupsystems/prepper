@@ -15,6 +15,20 @@ export interface FMHImportResult {
   warnings: string[];
 }
 
+export interface ProductListImportResult {
+  products_read: number;
+  ingredients_created: number;
+  ingredients_updated: number;
+  suppliers_created: number;
+  categories_created: number;
+  outlets_created: number;
+  supplier_prices_created: number;
+  supplier_prices_updated: number;
+  outlet_links_created: number;
+  skipped: string[];
+  warnings: string[];
+}
+
 export interface PaginatedResponse<T> {
   items: T[];
   page_number: number;

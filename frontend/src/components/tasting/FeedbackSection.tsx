@@ -30,9 +30,9 @@ export function FeedbackSection({ count, canAdd, onAdd, actionsPlaceholder, chil
   return (
     <section aria-labelledby="feedback-heading" className="flex flex-col gap-4">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="feedback-heading" className="flex items-center gap-2 text-lg font-medium text-ink">
+        <h2 id="feedback-heading" className="flex items-center gap-2 text-title-sm font-medium text-ink">
           Feedback
-          <Badge className="text-[13px] tabular-nums">{count}</Badge>
+          <Badge className="text-meta tabular-nums">{count}</Badge>
         </h2>
         {!showAddForm && canAdd && (
           <Button onClick={() => setShowAddForm(true)}>

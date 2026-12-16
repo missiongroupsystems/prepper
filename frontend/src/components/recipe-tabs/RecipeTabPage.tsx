@@ -37,7 +37,7 @@ export function RecipeTabState({
   return (
     <RecipeTabPage>
       {state === 'loading' &&
-        LOADING_BLOCKS.map((size, i) => <Skeleton key={i} className={`rounded-lg ${size}`} />)}
+        LOADING_BLOCKS.map((size, i) => <Skeleton key={i} className={`rounded-card ${size}`} />)}
       {state === 'unselected' && (
         <EmptyState icon={icon} title="No recipe selected" description={`Pick a recipe to see ${subject}.`} />
       )}
