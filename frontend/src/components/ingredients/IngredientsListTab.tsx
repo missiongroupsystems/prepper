@@ -13,15 +13,14 @@ import { Button, Checkbox, EmptyState, Pagination, SearchInput, Select, ViewTogg
 import { ImportMenu } from '@/components/lists/ImportMenu';
 import { CardGrid, ListError, ListGroup, ListSkeleton, ListStack, ListToolbar, TabHeader } from '@/components/lists/ListLayout';
 import type { ListView } from '@/components/lists/ReferenceListView';
-import { downloadFMHSampleItems, downloadBuyCatalogueTemplate } from '@/lib/api';
+import { downloadProductListTemplate } from '@/lib/api';
 import { triggerBlobDownload } from '@/lib/utils';
 import { displayNameParts, formatDisplayName } from '@/lib/format/displayName';
 import type { Ingredient } from '@/types';
 import { AddIngredientModal } from './AddIngredientModal';
-import { BuyCatalogueImportModal } from './BuyCatalogueImportModal';
 import { FilterButtons } from './FilterButtons';
-import { FMHIngredientImportModal } from './FMHIngredientImportModal';
 import { IngredientCard, IngredientListRow } from './IngredientCard';
+import { ProductListImportModal } from './ProductListImportModal';
 import {
   GROUP_BY_OPTIONS,
   SORT_BY_OPTIONS,
@@ -34,17 +33,14 @@ import {
 const PAGE_SIZE = 30;
 const PILLS_ID = 'ingredient-filter-pills';
 
-type Download = 'items' | 'template';
-
 export function IngredientsListTab() {
   const deactivateIngredient = useDeactivateIngredient();
   const updateIngredient = useUpdateIngredient();
   const filters = useIngredientFilters();
 
   const [showForm, setShowForm] = useState(false);
-  const [showFMHImport, setShowFMHImport] = useState(false);
-  const [showBuyCatalogueImport, setShowBuyCatalogueImport] = useState(false);
-  const [downloading, setDownloading] = useState<Download | null>(null);
+  const [showImport, setShowImport] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [view, setView] = useState<ListView>('grid');
   const [pillsOpen, setPillsOpen] = useState(false);
 
@@ -62,15 +58,14 @@ export function IngredientsListTab() {
     [ingredients, filters.groupBy, categoryNames]
   );
 
-  const download = async (kind: Download) => {
-    setDownloading(kind);
+  const downloadTemplate = async () => {
+    setDownloading(true);
     try {
-      if (kind === 'items') triggerBlobDownload(await downloadFMHSampleItems(), 'ProductList_sample.xlsx');
-      else triggerBlobDownload(await downloadBuyCatalogueTemplate(), 'BuyCatalogue_template.xlsx');
+      triggerBlobDownload(await downloadProductListTemplate(), 'Product_list_template.xlsx');
     } catch {
-      toast.error(kind === 'items' ? 'Failed to download sample product list file' : 'Failed to download Buy Catalogue template');
+      toast.error('Failed to download the product list template');
     } finally {
-      setDownloading(null);
+      setDownloading(false);
     }
   };
 
@@ -121,7 +116,7 @@ export function IngredientsListTab() {
       return filters.isFiltered ? (
         <EmptyState icon={Carrot} title="No ingredients match your filters" description="Try a different search or clear a filter." />
       ) : (
-        <EmptyState icon={Carrot} title="No ingredients yet" description="Add one, or import your FMH product list." action={addButton} />
+        <EmptyState icon={Carrot} title="No ingredients yet" description="Add one, or import a product list." action={addButton} />
       );
     }
     if (filters.groupBy === 'none') return renderItems(ingredients);
@@ -139,8 +134,7 @@ export function IngredientsListTab() {
   return (
     <div className="flex flex-col gap-6">
       <AddIngredientModal isOpen={showForm} onClose={() => setShowForm(false)} />
-      <FMHIngredientImportModal isOpen={showFMHImport} onClose={() => setShowFMHImport(false)} />
-      <BuyCatalogueImportModal isOpen={showBuyCatalogueImport} onClose={() => setShowBuyCatalogueImport(false)} />
+      <ProductListImportModal isOpen={showImport} onClose={() => setShowImport(false)} />
 
       <TabHeader
         title="Ingredients"
@@ -150,21 +144,12 @@ export function IngredientsListTab() {
             <ImportMenu
               groups={[
                 [
-                  { kind: 'import', label: 'Import FMH product list', onSelect: () => setShowFMHImport(true) },
+                  { kind: 'import', label: 'Import product list', onSelect: () => setShowImport(true) },
                   {
                     kind: 'download',
-                    label: downloading === 'items' ? 'Downloading…' : 'Export FMH product list',
-                    onSelect: () => download('items'),
-                    disabled: downloading !== null,
-                  },
-                ],
-                [
-                  { kind: 'import', label: 'Import Buy Catalogue', onSelect: () => setShowBuyCatalogueImport(true) },
-                  {
-                    kind: 'download',
-                    label: downloading === 'template' ? 'Downloading…' : 'Download Buy Catalogue template',
-                    onSelect: () => download('template'),
-                    disabled: downloading !== null,
+                    label: downloading ? 'Downloading…' : 'Download template',
+                    onSelect: downloadTemplate,
+                    disabled: downloading,
                   },
                 ],
               ]}

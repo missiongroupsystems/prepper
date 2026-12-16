@@ -62,7 +62,7 @@ export function ProductsTab() {
         <EmptyState
           icon={PackageSearch}
           title="No products yet"
-          description="Link a supplier to an ingredient, or import a Buy Catalogue from the Ingredients tab."
+          description="Link a supplier to an ingredient, or import a product list from the Ingredients tab."
         />
       ) : (
         <div className="overflow-x-auto">

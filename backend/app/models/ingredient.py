@@ -34,6 +34,7 @@ class IngredientSource(str, Enum):
 
     FMH = "fmh"  # Synced from FoodMarketHub
     MANUAL = "manual"  # Manually entered
+    IMPORT = "import"  # From a product list import
 
 
 

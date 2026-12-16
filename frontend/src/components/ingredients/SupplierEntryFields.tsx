@@ -79,7 +79,7 @@ export function SupplierEntryFields({
     .map((s) => ({ value: s.id.toString(), label: s.name }));
 
   return (
-    <fieldset className="flex flex-col gap-4 rounded-lg bg-surface-sunken p-4 hairline">
+    <fieldset className="flex flex-col gap-4 rounded-card bg-surface-sunken p-4 hairline">
       <div className="flex items-center justify-between gap-2">
         <legend className="text-sm font-medium text-ink">Supplier {index + 1}</legend>
         <Button

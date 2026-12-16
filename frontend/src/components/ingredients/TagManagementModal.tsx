@@ -75,14 +75,14 @@ export function TagManagementModal({ siId, isOpen, onClose }: TagManagementModal
           return (
             <div
               key={tag.id}
-              className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 hover:bg-secondary group"
+              className="flex items-center justify-between gap-2 rounded-card px-2 py-1.5 hover:bg-secondary group"
             >
               <label className="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
                 <input
                   type="checkbox"
                   checked={linked}
                   onChange={() => handleToggle(tag.id)}
-                  className="size-4 cursor-pointer rounded border-input accent-accent"
+                  className="size-4 cursor-pointer rounded-mark border-input accent-primary"
                 />
                 <span className="text-sm text-foreground truncate">{tag.name}</span>
               </label>
@@ -90,13 +90,13 @@ export function TagManagementModal({ siId, isOpen, onClose }: TagManagementModal
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     onClick={confirmDelete}
-                    className="text-[13px] font-medium text-danger hover:underline max-sm:min-h-10"
+                    className="text-meta font-medium text-error hover:underline max-sm:min-h-10"
                   >
                     Delete
                   </button>
                   <button
                     onClick={() => setConfirmDeleteId(null)}
-                    className="text-[13px] text-muted-foreground hover:underline max-sm:min-h-10"
+                    className="text-meta text-muted-foreground hover:underline max-sm:min-h-10"
                   >
                     Cancel
                   </button>
@@ -106,7 +106,7 @@ export function TagManagementModal({ siId, isOpen, onClose }: TagManagementModal
                   variant="ghost"
                   size="icon-sm"
                   onClick={() => handleDeleteGlobal(tag.id)}
-                  className="text-muted-foreground hover:text-danger"
+                  className="text-muted-foreground hover:text-error"
                   aria-label={`Delete tag ${tag.name}`}
                 >
                   <X className="size-4" strokeWidth={1.5} aria-hidden="true" />

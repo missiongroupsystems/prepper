@@ -9,7 +9,6 @@ from sqlmodel import Session
 import openpyxl
 
 from app.api.deps import get_session, get_current_user
-from app.domain.storage_service import StorageService, StorageError, is_storage_configured
 from app.models import (
     Ingredient,
     IngredientCreate,
@@ -25,7 +24,9 @@ from app.models import (
 )
 from app.domain import IngredientService
 from app.domain.category_service import CategoryService
-from app.domain.fmh_import_service import FMHImportResult, import_ingredients, import_buy_catalogue
+from app.domain.product_list_import import ProductListImportResult, import_product_list
+from app.domain.product_list_parse import ProductListError, parse_product_list
+from app.domain.product_list_template import product_list_template
 
 router = APIRouter()
 
@@ -73,37 +74,16 @@ def list_ingredients(
     return PaginatedResponse.create(items=items, total_count=total, page_number=page_number, page_size=page_size)
 
 
-@router.post("/fmh-import", response_model=FMHImportResult)
-async def import_ingredients_fmh(
-    products_file: UploadFile = File(...),
-    session: Session = Depends(get_session),
-    current_user: User = Depends(get_current_user),
-):
-    """Import FMH outlets, categories, ingredients, and supplier links. Admin only."""
-    if current_user.user_type != UserType.ADMIN:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin only")
-    if not (products_file.filename or "").lower().endswith(".xlsx"):
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=f"File '{products_file.filename}' must be an .xlsx file",
-        )
-    products_wb = openpyxl.load_workbook(io.BytesIO(await products_file.read()), read_only=True, data_only=True)
-    try:
-        return import_ingredients(session, products_wb)
-    except ValueError as e:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
-
-
 _XLSX_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
-@router.post("/buy-catalogue-import", response_model=FMHImportResult)
-async def import_ingredients_buy_catalogue(
+@router.post("/product-list-import", response_model=ProductListImportResult)
+async def import_ingredients_product_list(
     products_file: UploadFile = File(...),
     session: Session = Depends(get_session),
     current_user: User = Depends(get_current_user),
 ):
-    """Import Buy Catalogue XLSX (single-sheet format with inline supplier + SKU). Admin only."""
+    """Import a product list (.xlsx, Mission Sourcing's product file headers). Admin only."""
     if current_user.user_type != UserType.ADMIN:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin only")
     if not (products_file.filename or "").lower().endswith(".xlsx"):
@@ -111,59 +91,29 @@ async def import_ingredients_buy_catalogue(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=f"File '{products_file.filename}' must be an .xlsx file",
         )
-    wb = openpyxl.load_workbook(io.BytesIO(await products_file.read()), read_only=True, data_only=True)
+    content = await products_file.read()
     try:
-        return import_buy_catalogue(session, wb)
-    except (KeyError, ValueError) as e:
+        wb = openpyxl.load_workbook(io.BytesIO(content), read_only=True, data_only=True)
+        parsed = parse_product_list(wb)
+    except ProductListError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+    except (OSError, ValueError, KeyError):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This file could not be read as .xlsx")
+    if not parsed.rows:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="No product could be imported. " + " ".join(parsed.skipped[:5]),
+        )
+    return import_product_list(session, parsed)
 
 
-@router.get("/buy-catalogue-template")
-def download_buy_catalogue_template() -> Response:
-    """Return a blank Buy Catalogue XLSX template with header row and one example row."""
-    import openpyxl as _openpyxl
-    import io as _io
-
-    wb_out = _openpyxl.Workbook()
-    ws = wb_out.active
-    ws.title = "EXPORT_BUY_CATALOGUE"
-    headers = [
-        "Rule Name", "Branch Name", "Product Name", "Supplier Name",
-        "Sku", "Category Name", "Uom", "Unit", "Price", "Currency", "Packaging Note",
-    ]
-    examples = [
-        ["Buy Catalogue", "DINING - CURLYS", "(EX001) Example Chicken (PKT)", "Chicken Supplier", "SUPP-FD-MEAT-000001", "Meat", "PKT", 1, 8.50, "SGD", "1KG / PKT"],
-        ["Buy Catalogue", "DINING - CURLYS", "(EX002) Olive Oil (BTL)", "Oil Supplier", "SUPP-FD-OIL-000002", "Oil & Fat", "BTL", 1, 15.00, "SGD", "750ML / BTL"],
-        ["Buy Catalogue", "DINING - CURLYS", "(EX003) Fresh Milk (LTR)", "Dairy Supplier", "SUPP-FD-DAIRY-000003", "Dairy", "LTR", 1, 3.20, "SGD", "1LTR / PKT"],
-        ["Buy Catalogue", "DINING - CURLYS", "(EX004) Dinner Plate (PC)", "Tableware Supplier", "SUPP-EQ-WARE-000004", "Equipment", "PC", 1, 2.50, "SGD", "1PC / PC"],
-        ["Buy Catalogue", "DINING - CURLYS", "(EX005) Rock Salt (KG)", "Seasoning Supplier", "SUPP-FD-SEAS-000005", "Seasoning", "KG", 1, 1.80, "SGD", "1KG / KG"],
-    ]
-    ws.append(headers)
-    for row in examples:
-        ws.append(row)
-    buf = _io.BytesIO()
-    wb_out.save(buf)
-    buf.seek(0)
+@router.get("/product-list-template")
+def download_product_list_template() -> Response:
+    """A product list template: the headers and three example rows."""
     return Response(
-        content=buf.read(),
+        content=product_list_template(),
         media_type=_XLSX_CONTENT_TYPE,
-        headers={"Content-Disposition": 'attachment; filename="BuyCatalogue_template.xlsx"'},
-    )
-
-
-@router.get("/fmh-sample-items")
-async def download_fmh_sample_items() -> Response:
-    """Download the FMH sample product list XLSX template."""
-    if not is_storage_configured():
-        raise HTTPException(status_code=503, detail="Storage not configured")
-    try:
-        data = await StorageService().download_fmh_sample("ProductList_sample.xlsx")
-    except StorageError as e:
-        raise HTTPException(status_code=404, detail=str(e))
-    return Response(
-        content=data,
-        media_type=_XLSX_CONTENT_TYPE,
-        headers={"Content-Disposition": 'attachment; filename="ProductList_sample.xlsx"'},
+        headers={"Content-Disposition": 'attachment; filename="Product_list_template.xlsx"'},
     )
 
 

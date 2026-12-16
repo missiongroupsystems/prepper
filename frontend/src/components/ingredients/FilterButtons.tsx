@@ -111,7 +111,7 @@ export function FilterButtons({
               type="button"
               onClick={onLoadMoreCategories}
               disabled={isLoadingMoreCategories}
-              className="rounded-full px-2 py-1 text-[13px] text-muted-foreground underline underline-offset-2 hover:text-ink disabled:opacity-50 max-sm:min-h-10"
+              className="rounded-full px-2 py-1 text-meta text-muted-foreground underline underline-offset-2 hover:text-ink disabled:opacity-50 max-sm:min-h-10"
             >
               {isLoadingMoreCategories ? 'Loading…' : 'See more'}
             </button>
